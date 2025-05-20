@@ -14,7 +14,7 @@ def data_visualization(df):
         
     
         st.subheader("🔍 Quick Summary")
-        # st.write(numeric_df, categorical_df.describe(include='all'))
+        st.write(numeric_df, categorical_df.describe(include='all'))
 
         plot_type = st.selectbox("📊 Select Visualization Type",
                                  ["Scatter Plot", "Correlation Matrix", "Violin Chart",

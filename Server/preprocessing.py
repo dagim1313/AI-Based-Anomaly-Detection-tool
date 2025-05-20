@@ -13,12 +13,10 @@ def preprocessing(df, file_name):
         cleneed_scaled =feature_engineering(numeric_df, categorical_df, file_name)
         
 
-        st.session_state['numeric_df'] = numeric_df.copy()
-        st.session_state['categorical_df'] = categorical_df.copy()
-        st.session_state['cleaned_scaled'] = cleneed_scaled.copy()
+       
          
 
-        return cleneed_scaled ,numeric_df,categorical_df
+        return cleneed_scaled
     else:
         st.warning("Please upload the Data set inorder to proceed the Preprocessing")
 

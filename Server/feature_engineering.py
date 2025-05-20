@@ -13,7 +13,6 @@ from sklearn.preprocessing import OneHotEncoder, RobustScaler,LabelEncoder,MinMa
 import streamlit as st  # Only needed if you're displaying the DataFrame in a Streamlit app
 
 
-
 def preprocess_data(numeric_df, categorical_df): 
     # 
     selemethod   =  st.selectbox("Select Scaler method",["Robustscaler", "MinMaxScaler", "Standard Scaler"])
@@ -39,9 +38,6 @@ def preprocess_data(numeric_df, categorical_df):
         categorical_df[col] = le.fit_transform(categorical_df[col].astype(str))
 
     return pd.concat([scaled_numeric, categorical_df], axis=1)
-
-
-
 
 
 
@@ -74,7 +70,7 @@ def feature_engineering(numeric_df, categorical_df, file_name):
                 mime='text/csv',
                 key="download_scaled"
             )   
-    return preprocess_data
+    return processed_df
 
 
 
