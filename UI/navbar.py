@@ -10,10 +10,13 @@ def navbar():
     menu_items = {
         "Home": "home",
         "Data Profiling": "profile",
+        "RB Anomaly Based ": "rule",
         "Preprocessing": "preprocessing",
+        
         "Modeling": "modeling",
-        "Data visualization": "data_visualization",
-        "Chatbot": "chatbot",
+        "Data visualization": "data_visualization",      
+        
+        
     }
 
     if "page" not in st.session_state:

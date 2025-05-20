@@ -5,14 +5,13 @@ from Server.data_cleaning import data_cleaning
 import os
 
 
+
 import pandas as pd
 from sklearn.preprocessing import OneHotEncoder, StandardScaler , RobustScaler
 import pandas as pd
 from sklearn.preprocessing import OneHotEncoder, RobustScaler,LabelEncoder,MinMaxScaler
 import streamlit as st  # Only needed if you're displaying the DataFrame in a Streamlit app
 from Server.Data_cleaning_func.encode_scale import encode_and_scale
-
-
 
 
 def preprocess_data(numeric_df, categorical_df): 
@@ -47,11 +46,22 @@ def preprocess_data(numeric_df, categorical_df):
 
 #####  feature engineering function 
 def feature_engineering(numeric_df, categorical_df, file_name): 
-    base_name = os.path.splitext(file_name)[0]
+
+    col1 , col2 = st.columns(2) 
+
+    with col1:
+        st.success("Numeric Columns Imputed")
+        st.dataframe(numeric_df.head())
+    with col2:
+        st.success("Categorical  Columns Imputed")
+        st.dataframe(categorical_df.head())
+
+
+    base_name = os.path.splitext(file_name)[0] 
 
     processed_df = preprocess_data(numeric_df, categorical_df)
     st.dataframe(processed_df.head()) 
-
+    
     csvfinal = processed_df.to_csv(index=False) 
 
     st.download_button(

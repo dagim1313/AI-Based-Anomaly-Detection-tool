@@ -1,6 +1,6 @@
 import pandas as pd
 import streamlit as st
-from Server.bp_split import split_bp_column
+from Server.Data_cleaning_func.bp_split import split_bp_column
 import os
 
 

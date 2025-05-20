@@ -1,7 +1,10 @@
 
+
 import numpy as np
 import pandas as pd
 import streamlit as st
+
+
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.cluster import DBSCAN 
@@ -9,64 +12,129 @@ from sklearn.preprocessing import StandardScaler
 
 
 
+import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
 
 
-def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=5, voting='majority'):
+
+
+
+def plot_outliers_2d(X, labels, title="Outlier Detection (2D PCA Projection)"):
     """
-    Perform ensemble anomaly detection using Isolation Forest, LOF, and DBSCAN.
+    Plot outliers (label -1) in red and inliers (label 1) in blue using PCA.
+    """
+    pca = PCA(n_components=2)
+    X_2d = pca.fit_transform(X)
+
+    outliers = labels == -1
+    inliers = labels == 1
+
+    plt.figure(figsize=(8, 6))
+    plt.scatter(X_2d[inliers, 0], X_2d[inliers, 1], c='blue', label='Inliers', alpha=0.6)
+    plt.scatter(X_2d[outliers, 0], X_2d[outliers, 1], c='red', label='Outliers', alpha=0.8)
+    plt.xlabel('PCA 1')
+    plt.ylabel('PCA 2')
+    plt.title(title)
+    plt.legend()
+    plt.grid(True)
+    st.pyplot(plt)
+    plt.close()
+
+
+
+
+
+
+
+
+
+
+
+###########  ensemble Outlier detection function 
+
+def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10, voting='majority'):
+    """
+    Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, DBSCAN, or an ensemble of all.
 
     Parameters:
-    - X: pandas DataFrame or NumPy array of input features
+    - Data: pandas DataFrame or NumPy array of input features
     - contamination: float, percentage of expected outliers (used in IF & LOF)
     - eps: float, DBSCAN neighborhood radius
     - min_samples: int, DBSCAN minimum number of points to form a cluster
-    - voting: 'majority' or 'weighted'
+    - voting: 'majority' or 'weighted' (used only when algorithm='all')
+    - algorithm: 'iforest', 'lof', 'dbscan', or 'all'
 
     Returns:
     - final_labels: np.array of -1 (outlier) and 1 (inlier)
-    - results_df: DataFrame with individual and ensemble predictions
+    - results_df: DataFrame with individual and/or ensemble predictions
     """
-    X = np.array(Data)
-  
+
+    methods = ["all","iforest","lof","dbscan"]
+    algorithm =  st.selectbox("Choose an Algorithm to detect anomalies",methods ,index=None)
+    if algorithm:
+        X = np.array(Data)
+
+        # Compute all predictions
+        iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=10)
+        iso_labels = iso_model.fit_predict(X)
+
+        lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
+        lof_labels = lof_model.fit_predict(X)
+
+        db_model = DBSCAN(eps=eps, min_samples=min_samples)
+        db_labels = db_model.fit_predict(X)
+        dbscan_labels = np.where(db_labels == -1, -1, 1)
+
+        results = {
+            'IsolationForest': iso_labels,
+            'LOF': lof_labels,
+            'DBSCAN': dbscan_labels
+        }
+
+        # Decide what to return based on algorithm choice
+        if algorithm == 'iforest':
+            final_labels = iso_labels
+            results_df = pd.DataFrame({'IsolationForest': iso_labels})
+
+        elif algorithm == 'lof':
+            final_labels = lof_labels
+            results_df = pd.DataFrame({'LOF': lof_labels})
+
+        elif algorithm == 'dbscan':
+            final_labels = dbscan_labels
+            results_df = pd.DataFrame({'DBSCAN': dbscan_labels})
+
+        elif algorithm == 'all':
+            all_preds = np.vstack([iso_labels, lof_labels, dbscan_labels]).T
+
+            if voting == 'majority':
+                final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 2 else 1, axis=1, arr=all_preds)
+            elif voting == 'weighted':
+                weights = np.array([0.4, 0.4, 0.2])
+                weighted_votes = (all_preds == -1) * weights
+                final_labels = np.where(weighted_votes.sum(axis=1) >= 0.5, -1, 1)
+            else:
+                raise ValueError("Voting must be 'majority' or 'weighted'.")
+
+            results['Ensemble'] = final_labels
+            results_df = pd.DataFrame(results)
+
+        else:
+            raise ValueError("Algorithm must be 'iforest', 'lof', 'dbscan', or 'all'.")
+
+        return final_labels, results_df
+    else:
+        st.warning("Please select an algorithm.")
+       
     
 
-    # Isolation Forest
-    iso_model = IsolationForest(contamination=contamination, random_state=42)
-    iso_labels = iso_model.fit_predict(X)
-
-    # Local Outlier Factor
-    lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
-    lof_labels = lof_model.fit_predict(X)
-
-    # DBSCAN
-    db_model = DBSCAN(eps=eps, min_samples=min_samples)
-    db_labels = db_model.fit_predict(X)
-    dbscan_labels = np.where(db_labels == -1, -1, 1)
-
-    # Combine all predictions
-    all_preds = np.vstack([iso_labels, lof_labels, dbscan_labels]).T
-
-    if voting == 'majority':
-        final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 2 else 1, axis=1, arr=all_preds)
-    elif voting == 'weighted':
-        weights = np.array([0.4, 0.4, 0.2])  # adjust as needed
-        weighted_votes = (all_preds == -1) * weights
-        final_labels = np.where(weighted_votes.sum(axis=1) >= 0.5, -1, 1)
-    else:
-        raise ValueError("Voting must be 'majority' or 'weighted'.")
-
-    # Create DataFrame for transparency
-    results_df = pd.DataFrame({
-        'IsolationForest': iso_labels,
-        'LOF': lof_labels,
-        'DBSCAN': dbscan_labels,
-        'Ensemble': final_labels
-    })
-
-    return final_labels, results_df
 
 
 
+
+
+
+###############  Tha main Modeling Function 
 
 
 
@@ -92,21 +160,33 @@ def modeling():
         else:
             st.error("Unsupported file format.")
             st.stop()
+         
+
+         ######   ML Methods To Chose from
+         
+       
 
 
- 
-        final_labels, results_df = ensemble_outlier_detection(df, contamination=0.00001) 
+        result =  ensemble_outlier_detection(df)
+        if result:
+         
 
-        st.write("Outlier Detection Results")
-   
+            final_labels, results_df = result
 
-            # Append results to display
-        data_with_labels = df.copy()
-        data_with_labels['Anomaly'] = final_labels    
-        st.dataframe(data_with_labels)
+            st.write("Outlier Detection Results")
+        
+
+                    # Append results to display
+            data_with_labels = df.copy()
+            data_with_labels['Anomaly'] = final_labels    
+            st.dataframe(data_with_labels)
 
 
-            # Optional: show how each model voted
-        with st.expander("Model Votes"):
-               st.dataframe(results_df)
-    
+                    # Optional: show how each model voted
+            with st.expander("Model Votes"):
+                    st.dataframe(results_df) 
+
+                # Plotting
+            st.subheader("Outlier Visualization")
+            plot_outliers_2d(df, final_labels)
+            
