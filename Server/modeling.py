@@ -2,16 +2,56 @@
 import numpy as np
 import pandas as pd
 import streamlit as st
+
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.cluster import DBSCAN 
 from sklearn.preprocessing import StandardScaler  
 
+import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
+
+
+def plot_outliers_2d(X, labels, title="Outlier Detection (2D PCA Projection)"):
+    """
+    Plot outliers (label -1) in red and inliers (label 1) in blue using PCA.
+    """
+    pca = PCA(n_components=2)
+    X_2d = pca.fit_transform(X)
+
+    outliers = labels == -1
+    inliers = labels == 1
+
+    plt.figure(figsize=(8, 6))
+    plt.scatter(X_2d[inliers, 0], X_2d[inliers, 1], c='blue', label='Inliers', alpha=0.6)
+    plt.scatter(X_2d[outliers, 0], X_2d[outliers, 1], c='red', label='Outliers', alpha=0.8)
+    plt.xlabel('PCA 1')
+    plt.ylabel('PCA 2')
+    plt.title(title)
+    plt.legend()
+    plt.grid(True)
+    st.pyplot(plt)
+    plt.close()
 
 
 
 
-def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=5, voting='majority'):
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10, voting='majority'):
     """
     Perform ensemble anomaly detection using Isolation Forest, LOF, and DBSCAN.
 
@@ -31,7 +71,7 @@ def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=5,
     
 
     # Isolation Forest
-    iso_model = IsolationForest(contamination=contamination, random_state=42)
+    iso_model = IsolationForest(contamination=contamination, random_state=42,n_estimators=10)
     iso_labels = iso_model.fit_predict(X)
 
     # Local Outlier Factor
@@ -95,7 +135,7 @@ def modeling():
 
 
  
-        final_labels, results_df = ensemble_outlier_detection(df, contamination=0.00001) 
+        final_labels, results_df = ensemble_outlier_detection(df, contamination=0.02) 
 
         st.write("Outlier Detection Results")
    
@@ -108,5 +148,9 @@ def modeling():
 
             # Optional: show how each model voted
         with st.expander("Model Votes"):
-               st.dataframe(results_df)
+               st.dataframe(results_df) 
+
+         # Plotting
+        st.subheader("Outlier Visualization")
+        plot_outliers_2d(df, final_labels)
     

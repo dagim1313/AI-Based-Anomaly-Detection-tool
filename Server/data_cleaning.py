@@ -1,6 +1,3 @@
-
-
-
 import streamlit as st
 import pandas as pd
 import numpy as np  
@@ -16,9 +13,7 @@ from Server.Data_cleaning_func.auto_standard_date import auto_standardize_dates
 from Server.Data_cleaning_func.impute_missing_value import impute_missing_value 
 from Server.Data_cleaning_func.text_column_clean import clean_text_columns 
 
-## trying 
-#from Server.Data_cleaning_func.trying import impute_numeric_streamlit
-  
+from Server.Data_cleaning_func.highmissing_imbalance import highmissing_imbalance
 
 
 
@@ -48,10 +43,15 @@ def data_cleaning(df):
         cleaned3=clean_text_columns(cleaned2)
         if cleaned3 is not None:
             st.success("Lowered all texts , striped out all quoted text")
+
+
+        cleaned4 = highmissing_imbalance(cleaned3)
+        if cleaned4 is not None:
+            st.success("Highly missing / imbalanced column removed")
         
 
         #######    Imputing numeric column 
-        numeric_df, categorical_df = impute_missing_value(cleaned3) 
+        numeric_df, categorical_df = impute_missing_value(cleaned4) 
         if numeric_df is not None and categorical_df is not None:
 
             st.success("Numeric Columns Imputed")
