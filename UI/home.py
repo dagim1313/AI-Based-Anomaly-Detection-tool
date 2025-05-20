@@ -65,28 +65,35 @@ def home():
             img_path = os.path.join("Pictures", "g.gif")
             if os.path.exists(img_path):
                 st.image(img_path, use_container_width=True)
+                st.write("""For multivariate outliers, we generally use machine learning algorithms. 
+                         Because of their depth and strength, they are able to find intricate patterns 
+                         in complex datasets:""")
             else:
                 st.error(f"Image not found at {img_path}")
         with col2:
-            st.subheader("What is Anomaly Detection?")
+            st.subheader("Isolation Forest")
             st.write("""
-                Anomaly detection, or outlier detection, is the identification of observations,
-                events or data points that deviate from what is usual, standard or expected,
-                making them inconsistent with the rest of a data set.
-            """)
+                
+
+                Isolation Forest: uses a collection of isolation trees (similar to decision trees
+                that recursively divide complex datasets until each instance is isolated. 
+                The instances that get isolated the quickest are considered outliers.
+               
+                
+                            """)
         with col3:
-            st.subheader("What is Anomaly Detection?")
+            st.subheader("Local Outlier Factor (LOF)")
             st.write("""
-                Anomaly detection, or outlier detection, is the identification of observations,
-                events or data points that deviate from what is usual, standard or expected,
-                making them inconsistent with the rest of a data set.
+                Local Outlier Factor (LOF): LOF measures the local density deviation of a 
+                sample compared to its neighbors. Points with significantly lower density are chosen as outliers.
             """)
         with col4:
-            st.subheader("What is Anomaly Detection?")
+            st.subheader("Reconstruction-based methods")
             st.write("""
-                Anomaly detection, or outlier detection, is the identification of observations,
-                events or data points that deviate from what is usual, standard or expected,
-                making them inconsistent with the rest of a data set.
+                  Reconstruction-based methods learn a representation or a model of the normal data using some 
+                     neural network or dimensionality reduction technique, such as autoencoder, principal component
+                      analysis (PCA), 
+                
             """)
 
      # Section 3: Footer or Additional Notes
