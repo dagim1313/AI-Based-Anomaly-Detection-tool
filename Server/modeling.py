@@ -140,11 +140,10 @@ def modeling():
 
 
    if 'cleaned_scaled' in st.session_state:
-       
-        
+        cleaned_data = st.session_state['cleaned_scaled']
         # Proceed with modeling using cleaned_data
         st.write("Cleaned and Scaled Data:")
-        st.dataframe(st.session_state['cleaned_scaled'])
+        st.dataframe(cleaned_data)
 
    Data = st.file_uploader("Upload the file", type=["csv", "xlsx"],key="modeldata") 
 

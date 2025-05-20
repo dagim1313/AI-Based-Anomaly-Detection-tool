@@ -13,7 +13,10 @@ def preprocessing(df, file_name):
         cleneed_scaled =feature_engineering(numeric_df, categorical_df, file_name)
         
 
-       
+        # Save to session state
+        st.session_state['numeric_df'] = numeric_df
+        st.session_state['categorical_df'] = categorical_df
+        st.session_state['cleaned_scaled'] = cleneed_scaled
          
 
         return cleneed_scaled
