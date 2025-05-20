@@ -1,16 +1,112 @@
 
-import streamlit as st
-import pandas as pd
 import numpy as np
+import pandas as pd
+import streamlit as st
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
-from sklearn.preprocessing import StandardScaler
-from Server.select_column_by_type import select_columns_by_type
-from Server.preprocessing import preprocessing
+from sklearn.cluster import DBSCAN 
+from sklearn.preprocessing import StandardScaler  
 
-def modeling(final_data):
-    if final_data is not None:
-       
 
-        st.dataframe(final_data.head())
+
+
+
+def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=5, voting='majority'):
+    """
+    Perform ensemble anomaly detection using Isolation Forest, LOF, and DBSCAN.
+
+    Parameters:
+    - X: pandas DataFrame or NumPy array of input features
+    - contamination: float, percentage of expected outliers (used in IF & LOF)
+    - eps: float, DBSCAN neighborhood radius
+    - min_samples: int, DBSCAN minimum number of points to form a cluster
+    - voting: 'majority' or 'weighted'
+
+    Returns:
+    - final_labels: np.array of -1 (outlier) and 1 (inlier)
+    - results_df: DataFrame with individual and ensemble predictions
+    """
+    X = np.array(Data)
+  
+    
+
+    # Isolation Forest
+    iso_model = IsolationForest(contamination=contamination, random_state=42)
+    iso_labels = iso_model.fit_predict(X)
+
+    # Local Outlier Factor
+    lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
+    lof_labels = lof_model.fit_predict(X)
+
+    # DBSCAN
+    db_model = DBSCAN(eps=eps, min_samples=min_samples)
+    db_labels = db_model.fit_predict(X)
+    dbscan_labels = np.where(db_labels == -1, -1, 1)
+
+    # Combine all predictions
+    all_preds = np.vstack([iso_labels, lof_labels, dbscan_labels]).T
+
+    if voting == 'majority':
+        final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 2 else 1, axis=1, arr=all_preds)
+    elif voting == 'weighted':
+        weights = np.array([0.4, 0.4, 0.2])  # adjust as needed
+        weighted_votes = (all_preds == -1) * weights
+        final_labels = np.where(weighted_votes.sum(axis=1) >= 0.5, -1, 1)
+    else:
+        raise ValueError("Voting must be 'majority' or 'weighted'.")
+
+    # Create DataFrame for transparency
+    results_df = pd.DataFrame({
+        'IsolationForest': iso_labels,
+        'LOF': lof_labels,
+        'DBSCAN': dbscan_labels,
+        'Ensemble': final_labels
+    })
+
+    return final_labels, results_df
+
+
+
+
+
+
+def modeling():
+
+   st.subheader("Data  Anomaly Detection Page")   
+
+   Data = st.file_uploader("Upload the file", type=["csv", "xlsx"],key="modeldata") 
+
+
+
+   if Data is not None :
+        file_name = Data.name
+        file_ext = file_name.split('.')[-1]
+
+        if file_ext == "csv":
+            df = pd.read_csv(Data)
+        elif file_ext == "xlsx":
+            sheet_names = pd.ExcelFile(Data).sheet_names
+            sheet = st.selectbox("📄 Select Sheet", sheet_names)
+            df = pd.read_excel(Data, sheet_name=sheet) 
+           # return df
+        else:
+            st.error("Unsupported file format.")
+            st.stop()
+
+
+ 
+        final_labels, results_df = ensemble_outlier_detection(df, contamination=0.00001) 
+
+        st.write("Outlier Detection Results")
+   
+
+            # Append results to display
+        data_with_labels = df.copy()
+        data_with_labels['Anomaly'] = final_labels    
+        st.dataframe(data_with_labels)
+
+
+            # Optional: show how each model voted
+        with st.expander("Model Votes"):
+               st.dataframe(results_df)
     

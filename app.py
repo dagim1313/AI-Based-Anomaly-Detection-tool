@@ -44,9 +44,11 @@ st.markdown(
     unsafe_allow_html=True
 )  
 
-
-
 ########################################################################################
+
+
+
+
 
 # The Main Function 
 def main(): 
@@ -71,17 +73,18 @@ def main():
     #        body(df)
     #        st.subheader("🧪  Page")
     elif page == "profile":
-        profile(df)  # ✅ only show profile when "profile" is selected
         st.subheader("🧪 Data Profiling Page") 
         
+        profile(df)  # ✅ only show profile when "profile" is selected
+      
 
     elif page == "preprocessing":
+        
             final_data=preprocessing(df, file_name)
 
     elif page == "modeling":
-            modeling(final_data)
-            st.subheader("ℹ️ Data model")
-            st.write("This is a project by AHRI and collaborators. data modeling page")
+                modeling()
+            
     elif page == "data_visualization":
             data_visualization(df)
             st.subheader("📄 Data visualization")
