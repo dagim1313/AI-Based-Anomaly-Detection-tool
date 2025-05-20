@@ -76,10 +76,10 @@ def main():
         
 
     elif page == "preprocessing":
-            preprocessing(df, file_name)
+            final_data=preprocessing(df, file_name)
 
     elif page == "modeling":
-            modeling()
+            modeling(final_data)
             st.subheader("ℹ️ Data model")
             st.write("This is a project by AHRI and collaborators. data modeling page")
     elif page == "data_visualization":

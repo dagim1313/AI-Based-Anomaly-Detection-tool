@@ -1,7 +1,7 @@
 import streamlit as st
 from Server.data_cleaning import data_cleaning 
 from Server.feature_engineering import feature_engineering
-from Server.modeling import modeling
+
 
 
 ####  the main preprocessing function 
