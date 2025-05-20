@@ -11,7 +11,7 @@ img_path = os.path.join("Pictures", "spinn2.gif")
 def load_data():
     st.sidebar.image(img_path, use_container_width=True)
     st.sidebar.subheader("Main Navigation Bar ") 
-    file = st.sidebar.file_uploader("Upload the file", type=["csv", "xlsx"]) 
+    file = st.sidebar.file_uploader("Upload the file", type=["csv", "xlsx"],key="rawdata") 
 
 
 

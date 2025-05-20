@@ -57,7 +57,7 @@ def feature_engineering(numeric_df, categorical_df, file_name):
     csvfinal = processed_df.to_csv(index=False) 
 
     st.download_button(
-                label="Download Cleaned and Scaled Data for in csv format",
+                label="Download Cleaned and Scaled Data in csv format",
                 data=csvfinal,
                 file_name = f"{base_name}_cleaned_data.csv", 
                 mime='text/csv',

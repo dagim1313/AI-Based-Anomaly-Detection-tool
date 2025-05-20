@@ -33,7 +33,7 @@ def data_cleaning(df):
         ### calling a function for handling non standard missing value 
         cleaned1 = clean_non_standard_nulls(df)  
         if cleaned1 is not None:
-            st.success("handled non standard missing value")
+            st.success("Handled Non Standard Missing value")
 
 
         ####  calling function to auto detect the date coumn and standardized it  
@@ -47,7 +47,7 @@ def data_cleaning(df):
         ######  calling function to strip out the quoted text / numeric values  
         cleaned3=clean_text_columns(cleaned2)
         if cleaned3 is not None:
-            st.success("lowered all texts , striped out all quoted text")
+            st.success("Lowered all texts , striped out all quoted text")
         
 
         #######    Imputing numeric column 
