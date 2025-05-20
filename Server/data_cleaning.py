@@ -10,62 +10,76 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.compose import ColumnTransformer
 
-
 from Server.Data_cleaning_func.non_standard_null import clean_non_standard_nulls
 from Server.Data_cleaning_func.auto_standard_date import auto_standardize_dates
 from Server.Data_cleaning_func.impute_missing_value import impute_missing_value 
 from Server.Data_cleaning_func.text_column_clean import clean_text_columns 
-
-## trying 
-#from Server.Data_cleaning_func.trying import impute_numeric_streamlit
-  
+from Server.Data_cleaning_func.highmissing_imbalance import highmissing_imbalance
 
 
 
-
-
-##### cleaning main function
-def data_cleaning(df):
-    
-
-    if df is not None: 
-
-        ### calling a function for handling non standard missing value 
-        cleaned1 = clean_non_standard_nulls(df)  
-        if cleaned1 is not None:
-            st.success("Handled Non Standard Missing value")
-
-
-        ####  calling function to auto detect the date coumn and standardized it  
-        cleaned2, detected_dates = auto_standardize_dates(cleaned1)
-        if detected_dates:
-                st.success(f"Standardized date columns: {', '.join(detected_dates)}")
-          
-        
+def data_cleaning(df): 
+    if df is None:
+        st.warning("Please upload a dataset to proceed.")
+        return None, None
 
         
-        ######  calling function to strip out the quoted text / numeric values  
-        cleaned3=clean_text_columns(cleaned2)
-        if cleaned3 is not None:
-            st.success("Lowered all texts , striped out all quoted text")
-        
-
-        #######    Imputing numeric column 
-        numeric_df, categorical_df = impute_missing_value(cleaned3) 
-        if numeric_df is not None and categorical_df is not None:
-
-            st.success("Numeric Columns Imputed")
-            
-
-            
-            
+    st.subheader("🧹 Data Cleaning Options")
+    cleaning_steps = st.multiselect(
+        "Select cleaning steps to apply:",
+        ["Leave Data As-Is", "Handle Non-Standard Nulls", "Standardize Date Columns", "Clean Text Columns", "Impute Missing Values" ]
+        # default=["Handle Non-Standard Nulls", "Standardize Date Columns", "Clean Text Columns", "Impute Missing Values"]
+    )
+    # 👉 Skip all cleaning steps if "Leave Data As-Is" is selected
+    if "Leave Data As-Is" in cleaning_steps:
+        numeric_df = df.select_dtypes(include=['number'])
+        categorical_df = df.select_dtypes(exclude=['number'])
         return numeric_df, categorical_df
-           
-    else:
-        st.warning("Please upload the dataset inorder to proceed to the data cleaning activity")
+    st.write("###")
 
-        
-            
+    # 🔄 Begin Cleaning
+    cleaned = df.copy()
+
+
+    # Step 1: Clean non-standard nulls
+    if "Handle Non-Standard Nulls" in cleaning_steps:
+        cleaned = clean_non_standard_nulls(cleaned)
+        if cleaned is not None:
+            st.success("Handled non-standard missing values.")
+
+    # Step 2: Standardize date columns
+    if "Standardize Date Columns" in cleaning_steps:
+        cleaned, detected_dates = auto_standardize_dates(cleaned)
+        if detected_dates:
+            st.success(f"Standardized date columns: {', '.join(detected_dates)}")
+
+    # Step 3: Clean text columns
+    if "Clean Text Columns" in cleaning_steps:
+        cleaned = clean_text_columns(cleaned)
+        if cleaned is not None:
+            st.success("Cleaned text columns: lowercased and stripped special characters.")
+
+    #### Handling Highly Imbalance Data 
+
+    cleaned = highmissing_imbalance(cleaned)
+    if cleaned is not None:
+        st.success("Highly missing / imbalanced column removed")
+
+
+    # Step 4: Impute missing values
+    # 🧠 Impute numeric and categorical (uses dropdowns internally)
+    if "Impute Missing Values" in cleaning_steps:
+        numeric_df, categorical_df, num_method, cat_method = impute_missing_value(cleaned)
+        st.success(f"Imputed numeric values with **{num_method}** strategy.")
+        st.success(f"Imputed categorical values with **{cat_method}** strategy.")
+    else:
+        numeric_df = df.select_dtypes(include=['number'])
+        categorical_df = df.select_dtypes(exclude=['number'])
+
+    return numeric_df, categorical_df
+    
+ 
+                
         
 
 

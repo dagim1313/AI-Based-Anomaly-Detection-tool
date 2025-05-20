@@ -1,5 +1,4 @@
 
-
 import streamlit as st
 import pandas as pd
 from Server.data_cleaning import data_cleaning
@@ -12,6 +11,8 @@ import pandas as pd
 from sklearn.preprocessing import OneHotEncoder, RobustScaler,LabelEncoder,MinMaxScaler
 import streamlit as st  # Only needed if you're displaying the DataFrame in a Streamlit app
 from Server.Data_cleaning_func.encode_scale import encode_and_scale
+
+
 
 
 def preprocess_data(numeric_df, categorical_df): 
@@ -44,9 +45,6 @@ def preprocess_data(numeric_df, categorical_df):
 
 
 
-
-
-
 #####  feature engineering function 
 def feature_engineering(numeric_df, categorical_df, file_name): 
     base_name = os.path.splitext(file_name)[0]
@@ -63,7 +61,7 @@ def feature_engineering(numeric_df, categorical_df, file_name):
                 mime='text/csv',
                 key="download_scaled"
             )   
-    return preprocess_data
+    return processed_df
 
 
 
