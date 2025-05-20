@@ -5,10 +5,10 @@ import pandas as pd
 import streamlit as st
 
 
-from sklearn.ensemble import IsolationForest
-from sklearn.neighbors import LocalOutlierFactor
+from sklearn.ensemble import IsolationForest 
+from sklearn.neighbors import LocalOutlierFactor 
 from sklearn.cluster import DBSCAN 
-from sklearn.preprocessing import StandardScaler  
+from sklearn.svm import OneClassSVM 
 
 
 
@@ -52,7 +52,7 @@ def plot_outliers_2d(X, labels, title="Outlier Detection (2D PCA Projection)"):
 
 ###########  ensemble Outlier detection function 
 
-def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10, voting='majority'):
+def ensemble_outlier_detection(Data, contamination=0.2, eps=0.5, min_samples=10, voting='majority'):
     """
     Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, DBSCAN, or an ensemble of all.
 
@@ -69,7 +69,7 @@ def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10
     - results_df: DataFrame with individual and/or ensemble predictions
     """
 
-    methods = ["all","iforest","lof","dbscan"]
+    methods = ["All-Ensemble","Isolation-Forest","Local Outlier Factor","Oneclass-SVM"]
     algorithm =  st.selectbox("Choose an Algorithm to detect anomalies",methods ,index=None)
     if algorithm:
         X = np.array(Data)
@@ -81,31 +81,30 @@ def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10
         lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
         lof_labels = lof_model.fit_predict(X)
 
-        db_model = DBSCAN(eps=eps, min_samples=min_samples)
-        db_labels = db_model.fit_predict(X)
-        dbscan_labels = np.where(db_labels == -1, -1, 1)
+        svm_model = OneClassSVM(nu=0.05, kernel="rbf", gamma='scale')
+        svm_labels = svm_model.fit_predict(X)
 
         results = {
             'IsolationForest': iso_labels,
             'LOF': lof_labels,
-            'DBSCAN': dbscan_labels
+            'OneClassSVM': svm_labels
         }
 
         # Decide what to return based on algorithm choice
-        if algorithm == 'iforest':
+        if algorithm == 'Isolation-Forest':
             final_labels = iso_labels
             results_df = pd.DataFrame({'IsolationForest': iso_labels})
 
-        elif algorithm == 'lof':
+        elif algorithm == 'Local Outlier Factor':
             final_labels = lof_labels
             results_df = pd.DataFrame({'LOF': lof_labels})
 
-        elif algorithm == 'dbscan':
-            final_labels = dbscan_labels
-            results_df = pd.DataFrame({'DBSCAN': dbscan_labels})
+        elif algorithm == 'Oneclass-SVM':
+            final_labels = svm_labels
+            results_df = pd.DataFrame({'DBSCAN': svm_labels})
 
-        elif algorithm == 'all':
-            all_preds = np.vstack([iso_labels, lof_labels, dbscan_labels]).T
+        elif algorithm == 'All-Ensemble':
+            all_preds = np.vstack([iso_labels, lof_labels, svm_labels]).T
 
             if voting == 'majority':
                 final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 2 else 1, axis=1, arr=all_preds)
@@ -134,13 +133,18 @@ def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10
 
 
 
-###############  Tha main Modeling Function 
-
-
-
+###############  Tha main Modeling Function
 def modeling():
 
    st.subheader("Data  Anomaly Detection Page")   
+
+
+   if 'cleaned_scaled' in st.session_state:
+       
+        
+        # Proceed with modeling using cleaned_data
+        st.write("Cleaned and Scaled Data:")
+        st.dataframe(st.session_state['cleaned_scaled'])
 
    Data = st.file_uploader("Upload the file", type=["csv", "xlsx"],key="modeldata") 
 
@@ -160,13 +164,7 @@ def modeling():
         else:
             st.error("Unsupported file format.")
             st.stop()
-         
-
-         ######   ML Methods To Chose from
-         
-       
-
-
+        
         result =  ensemble_outlier_detection(df)
         if result:
          
@@ -189,4 +187,3 @@ def modeling():
                 # Plotting
             st.subheader("Outlier Visualization")
             plot_outliers_2d(df, final_labels)
-            

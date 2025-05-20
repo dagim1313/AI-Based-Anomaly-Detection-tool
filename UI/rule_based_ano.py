@@ -5,6 +5,7 @@ import pandas as pd
 import io
 
 
+
 #####  This Functions allows users to set a rule in flexiable way to identify the anomaly 
 def rule_based_anomaly_detection(df):
     st.header("🔎 Rule-Based Anomaly Detection (Multiple Rules)")
@@ -60,3 +61,5 @@ def rule_based_anomaly_detection(df):
                     st.error(f"Error applying combined rule: {e}")
         else:
             st.info("Please select at least one column to define a rule.")
+    else:
+        st.warning("Please Upload the file inorder to proceeed ")

@@ -11,7 +11,6 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler , RobustScaler
 import pandas as pd
 from sklearn.preprocessing import OneHotEncoder, RobustScaler,LabelEncoder,MinMaxScaler
 import streamlit as st  # Only needed if you're displaying the DataFrame in a Streamlit app
-from Server.Data_cleaning_func.encode_scale import encode_and_scale
 
 
 

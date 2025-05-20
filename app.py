@@ -81,7 +81,11 @@ def main():
 
     elif page == "preprocessing":
         
-            final_data=preprocessing(df, file_name)
+            cleneed_scaled ,numeric_df,categorical_df=preprocessing(df, file_name)
+            if cleneed_scaled is not None:
+                st.session_state['cleneed_scaled'] = cleneed_scaled
+                st.session_state['numeric_df'] = numeric_df
+                st.session_state['categorical_df'] = categorical_df
 
     elif page == "modeling":
                 modeling() 
