@@ -1,0 +1,53 @@
+
+/* Hide Streamlit's default header and hamburger menu */
+.header[data-testid="stHeader"] {
+    display: none !important;
+}
+
+#MainMenu, footer {
+    visibility: hidden;
+}
+/* Your navbar styling */
+.navbar-links {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0;
+    height: 60px;
+    background-color: #004d61; /* Your navbar bg color */
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /*rounded bottom corners */
+    z-index:0;   /* make sure navbar stays on top */
+} 
+
+ .navbar-logo img {
+    height: 30px;
+    width: 30px;
+    margin-right: 0px;
+}
+
+.navbar-links > div > button {
+    background-color: #f0f0f0 !important;
+    border: none !important;
+    padding: 8px 20px !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+    font-weight: bold !important;
+    white-space: nowrap !important;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease !important;
+    z-index:0;
+}
+
+.navbar-links > div > button:hover {
+    background-color: #ccc !important;
+}
+
+
+.navbar-links button:hover {
+    background-color: #ccc;
+}  

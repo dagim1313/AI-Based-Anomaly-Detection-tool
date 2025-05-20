@@ -1,0 +1,33 @@
+/* styles.css */
+.navbar {
+    background-color: #f8f9fa;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+.navbar a {
+    text-decoration: none;
+    margin: 0 1rem;
+    color: #333;
+    font-weight: 500;
+}
+.navbar a:hover {
+    color: #007bff;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+}
+.sticky-header {
+    position: -webkit-sticky; /* For Safari */
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 999;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+}
