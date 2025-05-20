@@ -11,12 +11,10 @@ def data_visualization(df):
    
     if df is not None:
         numeric_df, categorical_df = data_cleaning(df)
-        # Separate numeric and categorical columns
-        # numeric_df = df.select_dtypes(include=['float64', 'int64'])
-        # categorical_df = df.select_dtypes(include=['object', 'category'])
+        
     
         st.subheader("🔍 Quick Summary")
-        st.write(numeric_df, categorical_df.describe(include='all'))
+        # st.write(numeric_df, categorical_df.describe(include='all'))
 
         plot_type = st.selectbox("📊 Select Visualization Type",
                                  ["Scatter Plot", "Correlation Matrix", "Violin Chart",
