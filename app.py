@@ -83,7 +83,7 @@ def main():
             st.subheader("ℹ️ Data model")
             st.write("This is a project by AHRI and collaborators. data modeling page")
     elif page == "data_visualization":
-            data_visualization()
+            data_visualization(df)
             st.subheader("📄 Data visualization")
             st.write("visualiseed data .")
     
