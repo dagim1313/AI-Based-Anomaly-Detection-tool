@@ -9,9 +9,12 @@ from Server.profile import profile
 from UI.load_data import load_data 
 
 from Server.preprocessing import preprocessing
-from Server.feature_engineering import feature_engineering
+
 from Server.modeling import modeling
-from Server.data_visualization import data_visualization
+from Server.data_visualization import data_visualization  
+
+
+from UI.rule_based_ano import rule_based_anomaly_detection
 #from UI.chatbot import chatbot
 import os 
 
@@ -70,20 +73,25 @@ def main():
 
     elif page == "profile":
         st.subheader("🧪 Data Profiling Page") 
-        profile(df)
+        profile(df) 
+
+    elif page == "rule":
+           rule_based_anomaly_detection(df)
+
 
     elif page == "preprocessing":
         
             final_data=preprocessing(df, file_name)
 
     elif page == "modeling":
-                modeling()
+                modeling() 
+                
             
     elif page == "data_visualization":
             data_visualization(df)
             st.subheader("📄 Data visualization")
             st.write("visualiseed data .")
-
+    
     
     else:
             st.error("404 - Page not found.")
