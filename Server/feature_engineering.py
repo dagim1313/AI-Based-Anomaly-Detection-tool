@@ -54,10 +54,10 @@ def feature_engineering(numeric_df, categorical_df, file_name):
     col1 , col2 = st.columns(2) 
 
     with col1:
-        st.subheader("Numeric Columns Imputed")
+        st.success("Numeric Columns Imputed")
         st.dataframe(numeric_df.head())
     with col2:
-        st.subheader("Categorical Columns Imputed")
+        st.success("Categorical  Columns Imputed")
         st.dataframe(categorical_df.head())
 
 

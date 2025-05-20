@@ -45,6 +45,7 @@ def data_cleaning(df):
             st.success("Lowered all texts , striped out all quoted text")
 
 
+        #### Handling Highly Imbalance Data 
         cleaned4 = highmissing_imbalance(cleaned3)
         if cleaned4 is not None:
             st.success("Highly missing / imbalanced column removed")
@@ -52,13 +53,9 @@ def data_cleaning(df):
 
         #######    Imputing numeric column 
         numeric_df, categorical_df = impute_missing_value(cleaned4) 
-        if numeric_df is not None and categorical_df is not None:
+       
 
-            st.success("Numeric Columns Imputed")
-            
-
-            
-            
+                
         return numeric_df, categorical_df
            
     else:

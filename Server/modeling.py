@@ -1,15 +1,22 @@
 
+
 import numpy as np
 import pandas as pd
 import streamlit as st
+
 
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.cluster import DBSCAN 
 from sklearn.preprocessing import StandardScaler  
 
+
+
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
+
+
+
 
 
 def plot_outliers_2d(X, labels, title="Outlier Detection (2D PCA Projection)"):
@@ -68,8 +75,6 @@ def ensemble_outlier_detection(Data, contamination=0.05, eps=0.5, min_samples=10
     """
     X = np.array(Data)
   
-    
-
     # Isolation Forest
     iso_model = IsolationForest(contamination=contamination, random_state=42,n_estimators=10)
     iso_labels = iso_model.fit_predict(X)
