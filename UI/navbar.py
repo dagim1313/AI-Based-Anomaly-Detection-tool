@@ -12,7 +12,8 @@ def navbar():
         "Data Profiling": "profile",
         "Preprocessing": "preprocessing",
         "Modeling": "modeling",
-        "Data visualization": "data_visualization"
+        "Data visualization": "data_visualization",
+        "Chatbot": "chatbot",
     }
 
     if "page" not in st.session_state:

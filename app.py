@@ -12,9 +12,8 @@ from Server.preprocessing import preprocessing
 from Server.feature_engineering import feature_engineering
 from Server.modeling import modeling
 from Server.data_visualization import data_visualization
+from UI.chatbot import chatbot
 import os 
-
-
 
 
 ################################# Sticky Header ############################### 
@@ -45,18 +44,16 @@ st.markdown(
 )  
 
 
-
 ########################################################################################
 
 # The Main Function 
 def main(): 
 
-    
      #  Initialize session state
     if "page" not in st.session_state:
         st.session_state.page = "home"
-       
     st.write("🔍 Current page:", st.session_state.page)
+        
     
     df, file_name = load_data()  
     header_func()   
@@ -67,13 +64,9 @@ def main():
     if page == "home":
             home()
 
-    # elif page == "body":
-    #        body(df)
-    #        st.subheader("🧪  Page")
     elif page == "profile":
         profile(df)  # ✅ only show profile when "profile" is selected
         st.subheader("🧪 Data Profiling Page") 
-        
 
     elif page == "preprocessing":
             preprocessing(df, file_name)
@@ -86,7 +79,9 @@ def main():
             data_visualization(df)
             st.subheader("📄 Data visualization")
             st.write("visualiseed data .")
-    
+
+    elif page == "chatbot":
+         chatbot(df)
     else:
             st.error("404 - Page not found.")
 
