@@ -71,12 +71,11 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 
 - Python 3.10.11
 
-- 
 ## 🔧 Installation
 
              ```bash
-             git clone https://github.com/DSWBAHRIHackathon-2025/Group13.git
-             pip install -r requirements.txt
+        git clone https://github.com/DSWBAHRIHackathon-2025/Group13.git
+        pip install -r requirements.txt
 
 ## ▶️ Running the AI based anomaly detection 
    streamlit run app.py
