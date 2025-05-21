@@ -4,15 +4,12 @@ import pandas as pd
 import numpy as np  
 import streamlit as st
 
-
 from sklearn.impute import SimpleImputer,KNNImputer
 from sklearn.compose import ColumnTransformer
 
 
 
-
-
-#Utility function to impute categorical columns
+# 🧠 Utility function to impute categorical columns
 def impute_categorical_column(df, method="Mode"):
     """
     Impute missing values in categorical columns using various methods.
