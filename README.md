@@ -78,15 +78,17 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
         pip install -r requirements.txt
 
 ## ▶️ Running the AI based anomaly detection 
-   streamlit run app.py
+        streamlit run app.py
 
-🧠 Anomaly Detection Techniques
-    Ensembled Unsupervised Machine learning techinics were used including:
+🧠 Anomaly Detection Techniques 
+         Ensembled Unsupervised Machine learning techinics were used including:
          Isolation Forest
          One-Class SVM
          Local Outlier Factor
          KNN,
          AvgKNN
+
+         
 ##Functional Workflow
     Upload Dataset (CSV or Excel)
 
