@@ -1,20 +1,17 @@
 
-import streamlit as st
-import pandas as pd
-from Server.data_cleaning import data_cleaning
 import os
-
-
-
 import pandas as pd
-from sklearn.preprocessing import OneHotEncoder, StandardScaler , RobustScaler
-import pandas as pd
-from sklearn.preprocessing import OneHotEncoder, RobustScaler,LabelEncoder,MinMaxScaler
-import streamlit as st  # Only needed if you're displaying the DataFrame in a Streamlit app
+import streamlit as st
+from sklearn.preprocessing import LabelEncoder, StandardScaler, RobustScaler, MinMaxScaler
+ 
 
 
-def preprocess_data(numeric_df, categorical_df): 
-    # 
+def preprocess_data(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame) -> pd.DataFrame:
+
+    """Scales numeric data and label-encodes categorical data
+      based on user selection."""
+     
+    st.subheader("Scale Numeric Data")
     selemethod   =  st.selectbox("Select Scaler method",["Robustscaler", "MinMaxScaler", "Standard Scaler"])
     # Scale numeric data 
     if selemethod == "Robustscaler":
@@ -23,9 +20,10 @@ def preprocess_data(numeric_df, categorical_df):
         scaler = MinMaxScaler()
     elif selemethod == "Standard Scaler":
         scaler = StandardScaler()
+    st.success(f"Processed Data Preview (Scaled + Encoded) using {selemethod}")
 
 
-    
+    # Label encode numerical data
     scaled_numeric = pd.DataFrame(
         scaler.fit_transform(numeric_df),
         columns=numeric_df.columns,
@@ -41,10 +39,10 @@ def preprocess_data(numeric_df, categorical_df):
 
 
 
-
-
 #####  feature engineering function 
-def feature_engineering(numeric_df, categorical_df, file_name): 
+def feature_engineering(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame, file_name: str) -> pd.DataFrame:
+    """Displays input data, applies feature engineering, 
+    and enables download of the processed data."""
 
     col1 , col2 = st.columns(2) 
 
@@ -56,11 +54,23 @@ def feature_engineering(numeric_df, categorical_df, file_name):
         st.dataframe(categorical_df.head())
 
 
-    base_name = os.path.splitext(file_name)[0] 
-
-    processed_df = preprocess_data(numeric_df, categorical_df)
-    st.dataframe(processed_df.head()) 
+   # Feature engineering toggle
+    apply_fe = st.radio("Apply Feature Engineering?", ["Yes", "No"], horizontal=True)
     
+    
+    # Run preprocessing
+    if apply_fe == "Yes":
+        processed_df = preprocess_data(numeric_df, categorical_df)
+        # st.success(f"Processed Data Preview (Scaled + Encoded) using {selemethod}")
+    else:
+        processed_df = pd.concat([numeric_df, categorical_df], axis=1)
+        st.info("Feature Engineering Skipped — Using Imputed Data Only")
+
+    
+    st.dataframe(processed_df.head())
+    
+    # Prepare the download button
+    base_name = os.path.splitext(file_name)[0]
     csvfinal = processed_df.to_csv(index=False) 
 
     st.download_button(

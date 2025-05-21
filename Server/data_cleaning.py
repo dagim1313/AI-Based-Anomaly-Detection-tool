@@ -24,7 +24,13 @@ def data_cleaning(df):
     st.subheader("🧹 Data Cleaning Options")
     cleaning_steps = st.multiselect(
         "Select cleaning steps to apply:",
-        ["Leave Data As-Is", "Handle Non-Standard Nulls", "Standardize Date Columns", "Clean Text Columns", "Impute Missing Values" ]
+        ["Leave Data As-Is", 
+         "Handle Non-Standard Nulls", 
+         "Standardize Date Columns", 
+         "Clean Text Columns", 
+         "Impute Missing Values",
+         "Remove High-Missing or Imbalanced Columns"
+           ]
         # default=["Handle Non-Standard Nulls", "Standardize Date Columns", "Clean Text Columns", "Impute Missing Values"]
     )
     # 👉 Skip all cleaning steps if "Leave Data As-Is" is selected
@@ -58,9 +64,10 @@ def data_cleaning(df):
 
     #### Handling Highly Imbalance Data 
 
-    cleaned = highmissing_imbalance(cleaned)
-    if cleaned is not None:
-        st.success("Highly missing / imbalanced column removed")
+    # Step 3.5: Remove high-missing or imbalanced columns
+    if "Remove High-Missing or Imbalanced Columns" in cleaning_steps:
+        cleaned = highmissing_imbalance(cleaned)
+        
 
 
     # Step 4: Impute missing values
