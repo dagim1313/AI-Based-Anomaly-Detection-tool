@@ -58,7 +58,7 @@ Group13/
 
 | Category               | Libraries/Tools                             |
 |------------------------|---------------------------------------------|
-| Programming language   | Python 3.12.6                               |
+| Programming language   | Python 3.10.11                               |
 | Web App Framework      | [Streamlit](https://streamlit.io)           |
 | Data Handling          | Pandas, OpenPyXL                            |
 | Data Profiling         | ydata_profiling, streamlit_pandas_profiling |
