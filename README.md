@@ -42,7 +42,7 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
       ├── UI/                               # User Interface components
       │   ├── background.htm
       │   ├── header.py
-      │   ├── hoem.py                       # Home screen (should be renamed to home.py)
+      │   ├── home.py                       # Home screen 
       │   ├── load_data.py                 # File upload and data handling
       │   ├── navbar.py
       │   └── rule_based_ano.py            # Rule-based anomaly logic
