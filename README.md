@@ -47,7 +47,7 @@ Group13/
 │   ├── navbar.py
 │   └── rule_based_ano.py            # Rule-based anomaly logic
 │
-├── venv/                             # Python virtual environment
+├─                          
 ├── app.py                            # Main Streamlit entry point
 ├── README.md                         # Overview and setup instructions
 └── requirements.txt                  # Python dependencies
@@ -69,7 +69,7 @@ Group13/
 ---
 ### Prerequisites
 
-- Python 3.10.11/3.12.6
+- Python 3.10.11
 
 - 
 ## 🔧 Installation
