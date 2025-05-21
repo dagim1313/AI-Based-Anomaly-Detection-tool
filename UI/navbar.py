@@ -1,5 +1,4 @@
 import streamlit as st
-import pandas as pd
 import base64
 import os
 
@@ -15,8 +14,7 @@ def navbar():
         
         "Modeling": "modeling",
         "Data visualization": "data_visualization",      
-        
-        
+       
     }
 
     if "page" not in st.session_state:

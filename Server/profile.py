@@ -3,10 +3,9 @@
 from streamlit_pandas_profiling import st_profile_report
 from ydata_profiling  import ProfileReport  
 from Server.select_column_by_type import select_columns_by_type 
-import pandas as pd
 import streamlit as st
 import numpy as np
-import seaborn as sns
+
 import matplotlib.pyplot as plt   
 from  Server.select_column_by_type import select_columns_by_type
 

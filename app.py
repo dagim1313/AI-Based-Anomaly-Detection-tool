@@ -1,11 +1,14 @@
 
+
 import streamlit as st 
 st.set_page_config(layout='wide',page_title="Data Anomaly Detection tool",page_icon='Pictures/ahri.png')
 
-from UI.header import header_func
+
+from UI.navbar import  navbar
 from UI.home import home
 from UI.load_data import load_data 
 from UI.rule_based_ano import rule_based_anomaly_detection
+
 
 
 from Server.profile import profile 
@@ -49,6 +52,7 @@ st.markdown(
 
 
 #####  The Main Function 
+
 def main(): 
 
      #  Initialize session state
@@ -56,9 +60,9 @@ def main():
         st.session_state.page = "home"
     st.write("🔍 Current page:", st.session_state.page)
         
-    
+   
     df, file_name = load_data()  
-    header_func()   
+    navbar()   
 
      # Route to the correct page based on session state
     page = st.session_state.page.lower()

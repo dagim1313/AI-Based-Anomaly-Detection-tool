@@ -38,7 +38,6 @@ def preprocess_data(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame) -> p
     return pd.concat([scaled_numeric, categorical_df], axis=1)
 
 
-
 #####  feature engineering function 
 def feature_engineering(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame, file_name: str) -> pd.DataFrame:
     """Displays input data, applies feature engineering, 

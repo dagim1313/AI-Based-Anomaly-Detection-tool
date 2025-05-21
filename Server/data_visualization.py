@@ -1,9 +1,9 @@
 import streamlit as st
-import pandas as pd
+
 import seaborn as sns
 import matplotlib.pyplot as plt
 import plotly.express as px
-from Server.data_cleaning import data_cleaning
+
 
 def data_visualization(df):
     st.subheader("Numerical Data Visualization ")
