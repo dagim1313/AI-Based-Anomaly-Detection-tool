@@ -38,6 +38,7 @@ def data_cleaning(df):
         numeric_df = df.select_dtypes(include=['number'])
         categorical_df = df.select_dtypes(exclude=['number'])
         return numeric_df, categorical_df
+        
     st.write("###")
 
     # 🔄 Begin Cleaning
