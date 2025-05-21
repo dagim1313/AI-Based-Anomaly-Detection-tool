@@ -16,41 +16,41 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 - 🧠 Built-in ML model training and evaluation
 ---
 ## Project Structure
-Group13/
-│
-├── Data/                             # Sample and uploaded datasets
-├── Pictures/                         # Images for UI or documentation
-├── Server/                           # Core logic modules
-│   ├── Data_cleaning_functions/     # Modular cleaning functions
-│   │   ├── auto_standardize_dates.py
-│   │   ├── clean_non_standard_nulls.py
-│   │   ├── clean_text_columns.py
-│   │   ├── encode_and_scale.py
-│   │   ├── highmissing_imbalance.py
-│   │   ├── impute_missing_value.py
-│   │   └── split_bp_column.py
-│   ├── data_cleaning.py             # Calls and organizes cleaning steps
-│   ├── data_visualization.py        # Plots and visual insights
-│   ├── feature_engineering.py       # Scaling, encoding, etc.
-│   ├── modeling.py                  # ML models (classification/regression)
-│   ├── preprocessing.py             # Preprocessing orchestration
-│   ├── profile.py                   # Data profiling logic
-│   └── select_columns_by_type.py    # Data type identification
-│
-├── Style/                            # Styling and CSS assets (if any)
-│
-├── UI/                               # User Interface components
-│   ├── background.htm
-│   ├── header.py
-│   ├── hoem.py                       # Home screen (should be renamed to home.py)
-│   ├── load_data.py                 # File upload and data handling
-│   ├── navbar.py
-│   └── rule_based_ano.py            # Rule-based anomaly logic
-│
-├─                          
-├── app.py                            # Main Streamlit entry point
-├── README.md                         # Overview and setup instructions
-└── requirements.txt                  # Python dependencies
+      Group13/
+      │
+      ├── Data/                             # Sample and uploaded datasets
+      ├── Pictures/                         # Images for UI or documentation
+      ├── Server/                           # Core logic modules
+      │   ├── Data_cleaning_functions/     # Modular cleaning functions
+      │   │   ├── auto_standardize_dates.py
+      │   │   ├── clean_non_standard_nulls.py
+      │   │   ├── clean_text_columns.py
+      │   │   ├── encode_and_scale.py
+      │   │   ├── highmissing_imbalance.py
+      │   │   ├── impute_missing_value.py
+      │   │   └── split_bp_column.py
+      │   ├── data_cleaning.py             # Calls and organizes cleaning steps
+      │   ├── data_visualization.py        # Plots and visual insights
+      │   ├── feature_engineering.py       # Scaling, encoding, etc.
+      │   ├── modeling.py                  # ML models (classification/regression)
+      │   ├── preprocessing.py             # Preprocessing orchestration
+      │   ├── profile.py                   # Data profiling logic
+      │   └── select_columns_by_type.py    # Data type identification
+      │
+      ├── Style/                            # Styling and CSS assets (if any)
+      │
+      ├── UI/                               # User Interface components
+      │   ├── background.htm
+      │   ├── header.py
+      │   ├── hoem.py                       # Home screen (should be renamed to home.py)
+      │   ├── load_data.py                 # File upload and data handling
+      │   ├── navbar.py
+      │   └── rule_based_ano.py            # Rule-based anomaly logic
+      │
+      ├─                          
+      ├── app.py                            # Main Streamlit entry point
+      ├── README.md                         # Overview and setup instructions
+      └── requirements.txt                  # Python dependencies
 
 
 
