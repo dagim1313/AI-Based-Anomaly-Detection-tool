@@ -42,7 +42,7 @@ def profile(df):
                 filtered_df = df[selected_columns]
                 numeric_col = filtered_df.select_dtypes(include="number") 
                 if not numeric_col.empty:
-                    fig, ax = plt.subplots(figsize=(9, 8))
+                    fig, ax = plt.subplots(figsize=(9, 2))
                     numeric_col.boxplot(rot=45, ax=ax)
                     st.pyplot(fig)
                 profile = ProfileReport(
