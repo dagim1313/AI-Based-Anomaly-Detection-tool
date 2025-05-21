@@ -17,35 +17,36 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 ---
 ## Project Structure
 Group13/
-├── Data/ # Sample and uploaded datasets
-├── Pictures/ # Images used in the app or documentation
-├── Server/ # Core backend logic
-│ ├── Data_cleaning_functions/
-│ │ ├── auto_standardize_dates.py
-│ │ ├── clean_non_standard_nulls.py
-│ │ ├── clean_text_columns.py
-│ │ ├── encode_and_scale.py
-│ │ ├── highmissing_imbalance.py
-│ │ ├── impute_missing_value.py
-│ │ └── split_bp_column.py
-│ ├── data_cleaning.py
-│ ├── feature_engineering.py
-│ ├── modeling.py
-│ ├── preprocessing.py
-│ ├── profile.py
-│ ├── data_visualization.py
-│ └── select_columns_by_type.py
-├── Style/ # Custom styles (if any)
-├── UI/ # UI components
-│ ├── background.htm
-│ ├── header.py
-│ ├── hoem.py (rename to home.py)
-│ ├── load_data.py
-│ ├── navbar.py
-│ └── rule_based_ano.py
-├── app.py # Main Streamlit app
-├── requirements.txt # Python dependencies
-└── README.md # Project documentation
+├── Data/                        # Sample and uploaded datasets
+├── Pictures/                   # Images used in the app or documentation
+├── Server/                     # Core backend logic
+│   ├── Data_cleaning_functions/ # Modular cleaning scripts
+│   │   ├── auto_standardize_dates.py
+│   │   ├── clean_non_standard_nulls.py
+│   │   ├── clean_text_columns.py
+│   │   ├── encode_and_scale.py
+│   │   ├── highmissing_imbalance.py
+│   │   ├── impute_missing_value.py
+│   │   └── split_bp_column.py
+│   ├── data_cleaning.py
+│   ├── feature_engineering.py
+│   ├── modeling.py
+│   ├── preprocessing.py
+│   ├── profile.py
+│   ├── data_visualization.py
+│   └── select_columns_by_type.py
+├── Style/                      # Custom styles (if any)
+├── UI/                         # UI components
+│   ├── background.htm
+│   ├── header.py
+│   ├── home.py 
+│   ├── load_data.py
+│   ├── navbar.py
+│   └── rule_based_ano.py
+├── app.py                      # Main Streamlit app
+├── requirements.txt            # Python dependencies
+└── README.md                   # Project documentation
+
 
 ## 🛠️ Technologies Used
 
