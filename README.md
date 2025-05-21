@@ -17,10 +17,11 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 ---
 ## Project Structure
 Group13/
-├── Data/                        # Sample and uploaded datasets
-├── Pictures/                   # Images used in the app or documentation
-├── Server/                     # Core backend logic
-│   ├── Data_cleaning_functions/ # Modular cleaning scripts
+│
+├── Data/                             # Sample and uploaded datasets
+├── Pictures/                         # Images for UI or documentation
+├── Server/                           # Core logic modules
+│   ├── Data_cleaning_functions/     # Modular cleaning functions
 │   │   ├── auto_standardize_dates.py
 │   │   ├── clean_non_standard_nulls.py
 │   │   ├── clean_text_columns.py
@@ -28,24 +29,29 @@ Group13/
 │   │   ├── highmissing_imbalance.py
 │   │   ├── impute_missing_value.py
 │   │   └── split_bp_column.py
-│   ├── data_cleaning.py
-│   ├── feature_engineering.py
-│   ├── modeling.py
-│   ├── preprocessing.py
-│   ├── profile.py
-│   ├── data_visualization.py
-│   └── select_columns_by_type.py
-├── Style/                      # Custom styles (if any)
-├── UI/                         # UI components
+│   ├── data_cleaning.py             # Calls and organizes cleaning steps
+│   ├── data_visualization.py        # Plots and visual insights
+│   ├── feature_engineering.py       # Scaling, encoding, etc.
+│   ├── modeling.py                  # ML models (classification/regression)
+│   ├── preprocessing.py             # Preprocessing orchestration
+│   ├── profile.py                   # Data profiling logic
+│   └── select_columns_by_type.py    # Data type identification
+│
+├── Style/                            # Styling and CSS assets (if any)
+│
+├── UI/                               # User Interface components
 │   ├── background.htm
 │   ├── header.py
-│   ├── home.py 
-│   ├── load_data.py
+│   ├── hoem.py                       # Home screen (should be renamed to home.py)
+│   ├── load_data.py                 # File upload and data handling
 │   ├── navbar.py
-│   └── rule_based_ano.py
-├── app.py                      # Main Streamlit app
-├── requirements.txt            # Python dependencies
-└── README.md                   # Project documentation
+│   └── rule_based_ano.py            # Rule-based anomaly logic
+│
+├── venv/                             # Python virtual environment
+├── app.py                            # Main Streamlit entry point
+├── README.md                         # Overview and setup instructions
+└── requirements.txt                  # Python dependencies
+
 
 
 ## 🛠️ Technologies Used
