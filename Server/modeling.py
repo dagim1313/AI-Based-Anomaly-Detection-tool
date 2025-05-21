@@ -5,12 +5,11 @@ import streamlit as st
 
 from sklearn.ensemble import IsolationForest 
 from sklearn.neighbors import LocalOutlierFactor 
-
 from sklearn.svm import OneClassSVM 
-
+from sklearn.neighbors import NearestNeighbors
 import matplotlib.pyplot as plt
-  
 import shap 
+
 
 
 
@@ -18,43 +17,45 @@ import shap
 ###########  ensemble Outlier detection function
 def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_samples=10, voting='majority'):
     """
-    Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, DBSCAN, or an ensemble of all.
-
-    Parameters:
-    - full_data: pandas DataFrame or NumPy array of input features
-    - contamination: float, percentage of expected outliers (used in IF & LOF)
-    - eps: float, DBSCAN neighborhood radius
-    - min_samples: int, DBSCAN minimum number of points to form a cluster
-    - voting: 'majority' or 'weighted' (used only when algorithm='all')
-    - algorithm: 'iforest', 'lof', 'dbscan', or 'all'
+    Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, One-Class SVM, KNN, avgKNN, or an ensemble of all.
 
     Returns:
     - final_labels: np.array of -1 (outlier) and 1 (inlier)
     - results_df: DataFrame with individual and/or ensemble predictions
     """
 
-    methods = ["All-Ensemble","Isolation-Forest","Local Outlier Factor","Oneclass-SVM"]
-    algorithm =  st.selectbox("Choose an Algorithm to detect anomalies",methods ,index=None)
+    methods = ["All-Ensemble", "Isolation-Forest", "Local Outlier Factor", "Oneclass-SVM", "KNN", "avgKNN"]
+    algorithm = st.selectbox("Choose an Algorithm to detect anomalies", methods, index=None)
+    
     if algorithm:
         X = np.array(full_data)
 
-       
+        def knn_outlier(X, k=5, contamination=0.2):
+            nbrs = NearestNeighbors(n_neighbors=k + 1).fit(X)
+            distances, _ = nbrs.kneighbors(X)
+            scores = distances[:, -1]  # distance to k-th nearest neighbor
+            threshold = np.percentile(scores, 100 * (1 - contamination))
+            return np.where(scores > threshold, -1, 1)
 
-        # Decide what to return based on algorithm choice
+        def avg_knn_outlier(X, k=5, contamination=0.2):
+            nbrs = NearestNeighbors(n_neighbors=k + 1).fit(X)
+            distances, _ = nbrs.kneighbors(X)
+            avg_dist = distances[:, 1:].mean(axis=1)  # average distance to k neighbors
+            threshold = np.percentile(avg_dist, 100 * (1 - contamination))
+            return np.where(avg_dist > threshold, -1, 1)
+
         if algorithm == 'Isolation-Forest':
-             # Compute all predictions
             iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=10)
             iso_labels = iso_model.fit_predict(X)
             final_labels = iso_labels
             results_df = pd.DataFrame({'IsolationForest': iso_labels})
+
+            # SHAP for IF
             explainer = shap.Explainer(iso_model, X)
             shap_values = explainer(X)
-            # Store SHAP values and feature names for use elsewhere
             st.session_state['shap_values'] = shap_values
             st.session_state['feature_names'] = full_data.columns.tolist()
             st.session_state['data_used'] = full_data.copy()
-
-            
 
         elif algorithm == 'Local Outlier Factor':
             lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
@@ -66,48 +67,55 @@ def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_sample
             svm_model = OneClassSVM(nu=0.05, kernel="rbf", gamma='scale')
             svm_labels = svm_model.fit_predict(X)
             final_labels = svm_labels
-            results_df = pd.DataFrame({'DBSCAN': svm_labels})
+            results_df = pd.DataFrame({'OneClassSVM': svm_labels})
+
+        elif algorithm == 'KNN':
+            knn_labels = knn_outlier(X, k=5, contamination=contamination)
+            final_labels = knn_labels
+            results_df = pd.DataFrame({'KNN': knn_labels})
+
+        elif algorithm == 'avgKNN':
+            avg_knn_labels = avg_knn_outlier(X, k=5, contamination=contamination)
+            final_labels = avg_knn_labels
+            results_df = pd.DataFrame({'avgKNN': avg_knn_labels})
 
         elif algorithm == 'All-Ensemble':
-
-            ####  Isolation Forest 
             iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=10)
             iso_labels = iso_model.fit_predict(X)
 
-            ####   Local Outlier Factor 
             lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
-            lof_labels = lof_model.fit_predict(X) 
+            lof_labels = lof_model.fit_predict(X)
 
-
-            ####   One Class Support Vector Machine
             svm_model = OneClassSVM(nu=0.05, kernel="rbf", gamma='scale')
             svm_labels = svm_model.fit_predict(X)
-            all_preds = np.vstack([iso_labels, lof_labels, svm_labels]).T
-   
+
+            knn_labels = knn_outlier(X, k=5, contamination=contamination)
+            avg_knn_labels = avg_knn_outlier(X, k=5, contamination=contamination)
+
+            all_preds = np.vstack([iso_labels, lof_labels, svm_labels, knn_labels, avg_knn_labels]).T
 
             if voting == 'majority':
-                final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 2 else 1, axis=1, arr=all_preds)
+                final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 3 else 1, axis=1, arr=all_preds)
             elif voting == 'weighted':
-                weights = np.array([0.4, 0.4, 0.2])
+                weights = np.array([0.25, 0.2, 0.2, 0.2, 0.15])
                 weighted_votes = (all_preds == -1) * weights
                 final_labels = np.where(weighted_votes.sum(axis=1) >= 0.5, -1, 1)
             else:
                 raise ValueError("Voting must be 'majority' or 'weighted'.")
-            
 
             results = {
-            'IsolationForest': iso_labels,
-            'LOF': lof_labels,
-            'OneClassSVM': svm_labels
-        }  
-            
+                'IsolationForest': iso_labels,
+                'LOF': lof_labels,
+                'OneClassSVM': svm_labels,
+                'KNN': knn_labels,
+                'avgKNN': avg_knn_labels,
+                'Ensemble': final_labels
+            }
 
-
-            results['Ensemble'] = final_labels
             results_df = pd.DataFrame(results)
 
         else:
-            raise ValueError("Algorithm must be 'iforest', 'lof', 'dbscan', or 'all'.")
+            raise ValueError("Invalid algorithm selected.")
 
         return final_labels, results_df
     else:
@@ -174,8 +182,10 @@ def modeling():
         
         cleaned_data = st.session_state['cleaned_scaled']
         # Proceed with modeling using cleaned_data
-        st.write("Cleaned and Scaled Data:")
-         
+        
+        full_data = cleaned_data
+        st.write("Final Data to be fited for the alogorithm")
+        st.dataframe(full_data.head())  
 
 
 
@@ -185,12 +195,7 @@ def modeling():
         categorical = st.session_state['categorical_df']
 
 
-        # Concatenate them horizontally
-        full_data = pd.concat([numeric, categorical], axis=1)
-
-        st.write("Combined Numeric and Categorical Data:")
-        st.dataframe(full_data.head())  
-
+        
 
 
 
@@ -213,6 +218,7 @@ def modeling():
                     # Optional: show how each model voted
             with st.expander("Model Votes"):
                     st.dataframe(results_df)   
+
 
 
 

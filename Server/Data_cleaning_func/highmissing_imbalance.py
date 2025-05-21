@@ -4,7 +4,7 @@ import pandas as pd
 
 
 
-def highmissing_imbalance(df, imbalance_threshold=0.95):
+def highmissing_imbalance(df, imbalance_threshold=0.7):
     """
     Display checkboxes in Streamlit for data cleaning options.
     
