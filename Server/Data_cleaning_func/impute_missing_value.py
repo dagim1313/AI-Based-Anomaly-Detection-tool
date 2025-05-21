@@ -12,7 +12,7 @@ from sklearn.compose import ColumnTransformer
 
 
 
-# 🧠 Utility function to impute categorical columns
+#Utility function to impute categorical columns
 def impute_categorical_column(df, method="Mode"):
     """
     Impute missing values in categorical columns using various methods.

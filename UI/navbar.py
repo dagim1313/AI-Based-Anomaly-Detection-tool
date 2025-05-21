@@ -10,7 +10,7 @@ def navbar():
     menu_items = {
         "Home": "home",
         "Data Profiling": "profile",
-        "RB Anomaly Based ": "rule",
+        "RB Based Anomaly Detection  ": "rule",
         "Preprocessing": "preprocessing",
         
         "Modeling": "modeling",

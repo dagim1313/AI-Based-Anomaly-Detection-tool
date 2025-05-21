@@ -2,28 +2,25 @@
 import streamlit as st 
 st.set_page_config(layout='wide',page_title="Data Anomaly Detection tool",page_icon='Pictures/ahri.png')
 
-
 from UI.header import header_func
 from UI.home import home
-from Server.profile import profile 
 from UI.load_data import load_data 
+from UI.rule_based_ano import rule_based_anomaly_detection
 
+
+from Server.profile import profile 
 from Server.preprocessing import preprocessing
-
 from Server.modeling import modeling
 from Server.data_visualization import data_visualization  
-
-
-from UI.rule_based_ano import rule_based_anomaly_detection
-#from UI.chatbot import chatbot
-import os 
 
 
 ################################# Sticky Header ############################### 
 ###############################################################################
 
+
+
 header = st.container()
-header.title("AI Based Data Anomaly Detection Tool")
+header.title("Data Anomaly Detection Tool")
 header.write("""<div class='fixed-header'/>""", unsafe_allow_html=True)
 
 
@@ -45,15 +42,13 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )  
-
-
 ########################################################################################
 
 
 
 
 
-# The Main Function 
+#####  The Main Function 
 def main(): 
 
      #  Initialize session state
@@ -97,6 +92,7 @@ def main():
             st.error("404 - Page not found.")
 
  
+
 
 #calling main function 
 if __name__ == "__main__":
