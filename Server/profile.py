@@ -2,12 +2,14 @@
 
 from streamlit_pandas_profiling import st_profile_report
 from ydata_profiling  import ProfileReport  
-from Server.select_column_by_type import select_columns_by_type 
 import streamlit as st
 import numpy as np
-
 import matplotlib.pyplot as plt   
-from  Server.select_column_by_type import select_columns_by_type
+
+
+from Server.select_column_by_type import select_columns_by_type 
+
+
 
 
 
@@ -22,7 +24,6 @@ def clean_non_standard_nulls(df):
 
 
 ##### Data Profiling section Function 
-
 def profile(df): 
        
   

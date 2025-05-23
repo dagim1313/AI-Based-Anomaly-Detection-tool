@@ -11,7 +11,7 @@ from UI.rule_based_ano import rule_based_anomaly_detection
 
 
 
-from Server.profile import profile 
+#from Server.profile import profile 
 from Server.preprocessing import preprocessing
 from Server.modeling import modeling
 from Server.data_visualization import data_visualization  
@@ -72,6 +72,7 @@ def main():
 
     elif page == "profile":
         st.subheader("🧪 Data Profiling Page") 
+        from Server.profile import profile
         profile(df) 
 
     elif page == "rule":

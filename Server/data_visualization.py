@@ -24,7 +24,8 @@ def data_visualization(df):
         def plot_scatter():
             x_axis = st.selectbox("X-axis", numeric_df.columns)
             y_axis = st.selectbox("Y-axis", numeric_df.columns, index=None)
-            fig = px.scatter(numeric_df, x=x_axis, y=y_axis)
+            h_over = st.selectbox("color", numeric_df.columns, index=None)
+            fig = px.scatter(numeric_df, x=x_axis, y=y_axis,color=h_over)
             st.plotly_chart(fig, use_container_width=True)
 
         def plot_correlation():

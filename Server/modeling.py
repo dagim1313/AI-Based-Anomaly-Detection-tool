@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import shap 
 
 
+from sklearn.manifold import TSNE
 
 
 
@@ -24,9 +25,10 @@ def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_sample
     - results_df: DataFrame with individual and/or ensemble predictions
     """
 
-    methods = ["All-Ensemble", "Isolation-Forest", "Local Outlier Factor", "Oneclass-SVM", "KNN", "avgKNN"]
+    methods = ["All-Ensemble", "Isolation-Forest", "Local Outlier Factor", "Oneclass-SVM"]
     algorithm = st.selectbox("Choose an Algorithm to detect anomalies", methods, index=None)
-    
+
+
     if algorithm:
         X = np.array(full_data)
 
@@ -92,7 +94,7 @@ def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_sample
             knn_labels = knn_outlier(X, k=5, contamination=contamination)
             avg_knn_labels = avg_knn_outlier(X, k=5, contamination=contamination)
 
-            all_preds = np.vstack([iso_labels, lof_labels, svm_labels, knn_labels, avg_knn_labels]).T
+            all_preds = np.vstack([iso_labels, lof_labels, svm_labels]).T
 
             if voting == 'majority':
                 final_labels = np.apply_along_axis(lambda x: -1 if list(x).count(-1) >= 3 else 1, axis=1, arr=all_preds)
@@ -107,8 +109,6 @@ def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_sample
                 'IsolationForest': iso_labels,
                 'LOF': lof_labels,
                 'OneClassSVM': svm_labels,
-                'KNN': knn_labels,
-                'avgKNN': avg_knn_labels,
                 'Ensemble': final_labels
             }
 
@@ -193,6 +193,10 @@ def modeling():
    if 'numeric_df' in st.session_state and 'categorical_df' in st.session_state:
         numeric = st.session_state['numeric_df']
         categorical = st.session_state['categorical_df']
+        combined_df = pd.concat([numeric, categorical], axis=1)
+
+    # Optionally store back to session_state
+        st.session_state['combined_df'] = combined_df
 
 
         
@@ -204,15 +208,33 @@ def modeling():
         if result:
          
 
-            final_labels, results_df = result
+            final_labels, results_df = result 
+            
 
             st.write("Outlier Detection Results")
         
 
                     # Append results to display
-            data_with_labels = full_data.copy()
+           
+            data_with_labels = combined_df
+            #data_with_labels = full_data.copy()
             data_with_labels['Anomaly'] = final_labels    
             st.dataframe(data_with_labels)
+            #st.dataframe(data_with_labels[data_with_labels['Anomaly'] == -1])  # Show only anomalies
+            import plotly.express as px
+            def plot_scatter(data_with_labels):
+                x_axis = st.selectbox("X-axis", data_with_labels.columns)
+                y_axis = st.selectbox("Y-axis", data_with_labels.columns, index=None)
+                default_column = "Anomaly"
+                default_index = list(data_with_labels.columns).index(default_column)
+                
+                h_over = st.selectbox("", data_with_labels.columns, index=default_index)
+                fig = px.scatter(data_with_labels, x=x_axis, y=y_axis,color=h_over)
+               
+                st.plotly_chart(fig, use_container_width=True) 
+            plot_scatter(data_with_labels) 
+               
+
 
 
                     # Optional: show how each model voted
@@ -224,7 +246,8 @@ def modeling():
 
 ###################### Shap Vlaue Explanation for the Outlier Detected
             if 'shap_values' in st.session_state:
-                explain_with_shap(data_with_labels)
+                st.write("Here is shap value")
+               # explain_with_shap(data_with_labels)
 
 
 
