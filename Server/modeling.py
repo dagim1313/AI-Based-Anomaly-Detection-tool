@@ -16,7 +16,7 @@ from sklearn.manifold import TSNE
 
 
 ###########  ensemble Outlier detection function
-def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_samples=10, voting='majority'):
+def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_samples=12, voting='majority'):
     """
     Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, One-Class SVM, KNN, avgKNN, or an ensemble of all.
 

@@ -7,13 +7,20 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler, RobustScaler, Mi
 
 
 def preprocess_data(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame, scale: bool = True) -> pd.DataFrame:
-
-    """Scales numeric data and label-encodes categorical data
-      based on user selection."""
+    """
+    Scales selected numeric data and label-encodes categorical data based on user input.
+    Returns a combined DataFrame of scaled numeric, unscaled numeric, and encoded categorical features.
+    """
+    numeric_df = numeric_df.copy()
+    
     if scale:
         st.subheader("Scale Numeric Data")
-        # Scale numeric data
-        selemethod   =  st.selectbox("Select Scaler method",["Robustscaler", "MinMaxScaler", "Standard Scaler"])
+        
+        # Let user select which columns to scale
+        columns_to_scale = st.multiselect("Select numeric columns to scale", numeric_df.columns.tolist())
+        
+        # Let user choose scaling method
+        selemethod = st.selectbox("Select Scaler method", ["Robustscaler", "MinMaxScaler", "Standard Scaler"])
 
         if selemethod == "Robustscaler":
             scaler = RobustScaler() 
@@ -21,13 +28,14 @@ def preprocess_data(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame, scal
             scaler = MinMaxScaler()
         elif selemethod == "Standard Scaler":
             scaler = StandardScaler()
-        
-        scaled_numeric = pd.DataFrame(
-            scaler.fit_transform(numeric_df),
-            columns=numeric_df.columns,
-            index=numeric_df.index
-        )
-        st.success(f"Processed Data Preview (Scaled + Encoded) using {selemethod}")
+
+        scaled_numeric = numeric_df.copy()
+        if columns_to_scale:
+            scaled_values = scaler.fit_transform(numeric_df[columns_to_scale])
+            scaled_numeric[columns_to_scale] = scaled_values
+            st.success(f"Scaled columns: {columns_to_scale} using {selemethod}")
+        else:
+            st.warning("No columns selected for scaling. Proceeding without scaling.")
     else:
         scaled_numeric = numeric_df.copy()
 
