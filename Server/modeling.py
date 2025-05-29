@@ -1,17 +1,20 @@
+
 import numpy as np
 import pandas as pd
 import streamlit as st
+import matplotlib.pyplot as plt
+import shap 
+import seaborn as sns
 
 
+
+#####    The model used for prdiciting the outlier 
 from sklearn.ensemble import IsolationForest 
 from sklearn.neighbors import LocalOutlierFactor 
 from sklearn.svm import OneClassSVM 
-from sklearn.neighbors import NearestNeighbors
-import matplotlib.pyplot as plt
-import shap 
 
 
-from sklearn.manifold import TSNE
+
 
 
 
@@ -32,19 +35,7 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
     if algorithm:
         X = np.array(full_data)
 
-        def knn_outlier(X, k=5, contamination=0.2):
-            nbrs = NearestNeighbors(n_neighbors=k + 1).fit(X)
-            distances, _ = nbrs.kneighbors(X)
-            scores = distances[:, -1]  # distance to k-th nearest neighbor
-            threshold = np.percentile(scores, 100 * (1 - contamination))
-            return np.where(scores > threshold, -1, 1)
-
-        def avg_knn_outlier(X, k=5, contamination=0.2):
-            nbrs = NearestNeighbors(n_neighbors=k + 1).fit(X)
-            distances, _ = nbrs.kneighbors(X)
-            avg_dist = distances[:, 1:].mean(axis=1)  # average distance to k neighbors
-            threshold = np.percentile(avg_dist, 100 * (1 - contamination))
-            return np.where(avg_dist > threshold, -1, 1)
+      
 
         if algorithm == 'Isolation-Forest':
             iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=10)
@@ -71,15 +62,6 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
             final_labels = svm_labels
             results_df = pd.DataFrame({'OneClassSVM': svm_labels})
 
-        elif algorithm == 'KNN':
-            knn_labels = knn_outlier(X, k=5, contamination=contamination)
-            final_labels = knn_labels
-            results_df = pd.DataFrame({'KNN': knn_labels})
-
-        elif algorithm == 'avgKNN':
-            avg_knn_labels = avg_knn_outlier(X, k=5, contamination=contamination)
-            final_labels = avg_knn_labels
-            results_df = pd.DataFrame({'avgKNN': avg_knn_labels})
 
         elif algorithm == 'All-Ensemble':
             iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=10)
@@ -91,8 +73,7 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
             svm_model = OneClassSVM(nu=0.05, kernel="rbf", gamma='scale')
             svm_labels = svm_model.fit_predict(X)
 
-            knn_labels = knn_outlier(X, k=5, contamination=contamination)
-            avg_knn_labels = avg_knn_outlier(X, k=5, contamination=contamination)
+           
 
             all_preds = np.vstack([iso_labels, lof_labels, svm_labels]).T
 
@@ -125,7 +106,9 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
 
 
 
-##################   Expalining With Shap Values   
+
+
+########################   Expalining With Shap Values   
 def explain_with_shap(data_with_labels):
     if 'shap_values' in st.session_state and 'data_used' in st.session_state:
         shap_values = st.session_state['shap_values']
@@ -172,7 +155,9 @@ def explain_with_shap(data_with_labels):
 
 
 
-###############  Tha main Modeling Function
+
+
+###################   Tha main Modeling Function
 def modeling():
 
    st.subheader("Data  Anomaly Detection Page")   
@@ -203,6 +188,7 @@ def modeling():
 
 
 
+
 ############## Applying Machine Learning Techniques For Detecting anomalies 
         result =  ensemble_outlier_detection(full_data)
         if result:
@@ -229,17 +215,20 @@ def modeling():
                 default_index = list(data_with_labels.columns).index(default_column)
                 
                 h_over = st.selectbox("", data_with_labels.columns, index=default_index)
-                fig = px.scatter(data_with_labels, x=x_axis, y=y_axis,color=h_over)
+                fig = px.scatter(data_with_labels, x=x_axis, y=y_axis,color=h_over  , facet_col_spacing=h_over)
                
                 st.plotly_chart(fig, use_container_width=True) 
             plot_scatter(data_with_labels) 
-               
+
+            
+
 
 
 
                     # Optional: show how each model voted
             with st.expander("Model Votes"):
                     st.dataframe(results_df)   
+
 
 
 

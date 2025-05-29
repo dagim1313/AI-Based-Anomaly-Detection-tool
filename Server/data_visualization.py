@@ -18,8 +18,9 @@ def data_visualization(df):
         st.subheader("🔍 Quick Summary")
         st.write(numeric_df.describe())
 
-        plot_type = st.selectbox("📊 Select Visualization Type",
-                                 ["Scatter Plot", "Correlation Matrix", "Violin Chart", "Summary Report"])
+        plot_type = st.selectbox("📊 Select Visualization Type", 
+                                 ["Scatter Plot", "Correlation Matrix", "Violin Chart", "Summary Report", "Map View"],index=None)
+        
 
         def plot_scatter():
             x_axis = st.selectbox("X-axis", numeric_df.columns)
@@ -47,6 +48,43 @@ def data_visualization(df):
             st.markdown("### 🔍 Missing Values")
             st.write(numeric_df.isnull().sum())
 
+        def map_view():
+            st.subheader("🗺️ Interactive Map (Plotly)")
+
+            all_columns = df.columns.tolist()
+
+            # Ask user to choose latitude and longitude columns
+            lat_col = st.selectbox("Select Latitude Column", all_columns,index=None)
+            lon_col = st.selectbox("Select Longitude Column", all_columns, index=all_columns.index(lat_col) + 1 if len(all_columns) > 1 else 0)
+
+            # Validate and drop missing
+            if lat_col and lon_col:
+                map_df = df.dropna(subset=[lat_col, lon_col])
+
+                # Optional color and hover
+                color_by = st.selectbox("Color by (optional)", [None] + list(df.columns))
+                hover_data = st.multiselect("Hover data", options=list(df.columns), default=[lat_col, lon_col])
+
+                try:
+                    fig = px.scatter_mapbox(
+                        map_df,
+                        lat=lat_col,
+                        lon=lon_col,
+                        color=color_by if color_by else None,
+                        hover_data=hover_data,
+                        zoom=4,
+                        height=600,
+                    )
+
+                    fig.update_layout(mapbox_style="open-street-map")
+                    fig.update_layout(margin={"r":0,"t":0,"l":0,"b":0})
+                    st.plotly_chart(fig, use_container_width=True)
+
+                except Exception as e:
+                    st.error(f"⚠️ Error generating map: {e}")
+            else:
+                st.warning("Please select valid latitude and longitude columns.")
+
         # Execute selected visualization
         if plot_type == "Scatter Plot":
             plot_scatter()
@@ -56,6 +94,8 @@ def data_visualization(df):
             plot_violin()
         elif plot_type == "Summary Report":
             summary_report()
+        elif plot_type == "Map View":
+            map_view()
 
     else:
         st.info("Please upload a cleaned dataset to begin.")

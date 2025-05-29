@@ -13,6 +13,7 @@ from Server.select_column_by_type import select_columns_by_type
 
 
 
+
 def clean_non_standard_nulls(df):
 
     """Replace common non-standard null values across all columns with np.nan."""
@@ -30,7 +31,9 @@ def profile(df):
        if df is not None:
             st.success("File Uploaded Suffccefully") 
     
-            st.subheader("Data Profiling Options")
+            st.subheader("Data Profiling Options")    
+
+            st.dataframe(df.head())
             
             
                 # Clean non standard null values with a standard values
@@ -65,6 +68,7 @@ def profile(df):
                  st.warning("Please select at least one variable to generate a profile report.")
        else:
           st.warning("Please Upload a file in order to start profiling")
+
 
 
 
