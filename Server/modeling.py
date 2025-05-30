@@ -5,19 +5,24 @@ import streamlit as st
 import matplotlib.pyplot as plt
 import shap 
 import seaborn as sns
+import plotly.express as px
 
 
-
-#####    The model used for prdiciting the outlier 
+######### The model used for prdiciting the outlier 
 from sklearn.ensemble import IsolationForest 
 from sklearn.neighbors import LocalOutlierFactor 
 from sklearn.svm import OneClassSVM 
 
 
+################# for featue extraction or section for fiting into the model ###############   
+from Server.select_column_by_type import select_columns_by_type
 
 
 
 
+
+
+###########  ensemble Outlier detection function
 ###########  ensemble Outlier detection function
 def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_samples=12, voting='majority'):
     """
@@ -157,7 +162,7 @@ def explain_with_shap(data_with_labels):
 
 
 
-###################   Tha main Modeling Function
+#############################  Tha main Modeling Function
 def modeling():
 
    st.subheader("Data  Anomaly Detection Page")   
@@ -190,54 +195,67 @@ def modeling():
 
 
 ############## Applying Machine Learning Techniques For Detecting anomalies 
-        result =  ensemble_outlier_detection(full_data)
-        if result:
-         
+        selected_columns = select_columns_by_type(st.session_state['cleaned_scaled'])
 
-            final_labels, results_df = result 
+        if selected_columns:
+            dd = st.session_state['cleaned_scaled'][selected_columns]
+            st.subheader("Features Selected/Extracted to fit for the Model")
+            st.dataframe(dd)
+            result =  ensemble_outlier_detection(dd)
+
+
+            if result:
             
 
-            st.write("Outlier Detection Results")
-        
+                final_labels, results_df = result
+                st.write("Outlier Detection Results the result")
+            
 
-                    # Append results to display
-           
-            data_with_labels = combined_df
-            #data_with_labels = full_data.copy()
-            data_with_labels['Anomaly'] = final_labels    
-            st.dataframe(data_with_labels)
-            #st.dataframe(data_with_labels[data_with_labels['Anomaly'] == -1])  # Show only anomalies
-            import plotly.express as px
-            def plot_scatter(data_with_labels):
-                x_axis = st.selectbox("X-axis", data_with_labels.columns)
-                y_axis = st.selectbox("Y-axis", data_with_labels.columns, index=None)
-                default_column = "Anomaly"
-                default_index = list(data_with_labels.columns).index(default_column)
+                        # Append results to display
+            
+                data_with_labels = combined_df
+                #data_with_labels = full_data.copy()
+                data_with_labels['Anomaly'] = final_labels    
                 
-                h_over = st.selectbox("", data_with_labels.columns, index=default_index)
-                fig = px.scatter(data_with_labels, x=x_axis, y=y_axis,color=h_over  , facet_col_spacing=h_over)
-               
-                st.plotly_chart(fig, use_container_width=True) 
-            plot_scatter(data_with_labels) 
+                #st.dataframe(data_with_labels[data_with_labels['Anomaly'] == -1])  # Show only anomalies
+                st.session_state["labled_data"] = data_with_labels
+                data_for_plot = st.session_state["labled_data"]
+                st.dataframe(data_for_plot)
+                st.subheader("Visualize the anomaly Detected")
+                def plot_scatter(data_for_plot):
+                    x_axis = st.selectbox("X-axis", data_for_plot.columns)
+                    y_axis = st.selectbox("Y-axis", data_for_plot.columns, index=None)
+                    
+                    default_column = "Anomaly"
+                    default_index = list(data_for_plot.columns).index(default_column)
+                    h_over = st.selectbox("Color by", data_for_plot.columns, index=default_index)
 
-            
+                    color_map = None
+                    if h_over == "Anomaly":
+                        # Convert to string if necessary (Plotly expects discrete strings for color mapping)
+                        data_for_plot[h_over] = data_for_plot[h_over].astype(str)
+                        color_map = {
+                            "-1": "red",
+                            "1": "blue",  # Optional: choose a color for non-anomalous
+                            "0": "gray"   # Optional: for any other label
+                        }
 
+                    fig = px.scatter(
+                        data_for_plot,
+                        x=x_axis,
+                        y=y_axis,
+                        color=h_over,
+                        color_discrete_map=color_map if color_map else {},
+                        facet_col_spacing=0.05
+                    )
+                    
+                    st.plotly_chart(fig, use_container_width=True)
 
+                plot_scatter(data_for_plot)
 
-
-                    # Optional: show how each model voted
-            with st.expander("Model Votes"):
-                    st.dataframe(results_df)   
-
-
-
-
-
-###################### Shap Vlaue Explanation for the Outlier Detected
-            if 'shap_values' in st.session_state:
-                st.write("Here is shap value")
-               # explain_with_shap(data_with_labels)
-
+        else:
+            st.info("No columns selected.")
+       
 
 
 
