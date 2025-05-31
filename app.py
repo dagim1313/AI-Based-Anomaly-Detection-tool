@@ -1,11 +1,14 @@
 
+
 import streamlit as st 
 st.set_page_config(layout='wide',page_title="Data Anomaly Detection tool",page_icon='Pictures/ahri.png')
+
 
 from UI.header import header_func
 from UI.home import home
 from UI.load_data import load_data 
 from UI.rule_based_ano import rule_based_anomaly_detection
+
 
 
 from Server.profile import profile 

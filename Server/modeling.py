@@ -15,8 +15,7 @@ import shap
 
 
 
-###########  ensemble Outlier detection function 
-
+###########  ensemble Outlier detection function
 def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_samples=10, voting='majority'):
     """
     Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, DBSCAN, or an ensemble of all.
