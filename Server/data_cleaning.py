@@ -1,11 +1,5 @@
-import streamlit as st
-import pandas as pd
-import numpy as np  
-import re
 
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
-from sklearn.compose import ColumnTransformer
+import streamlit as st
 
 from Server.Data_cleaning_func.non_standard_null import clean_non_standard_nulls
 from Server.Data_cleaning_func.auto_standard_date import auto_standardize_dates
@@ -38,6 +32,7 @@ def data_cleaning(df):
         numeric_df = df.select_dtypes(include=['number'])
         categorical_df = df.select_dtypes(exclude=['number'])
         return numeric_df, categorical_df
+        
     st.write("###")
 
     # 🔄 Begin Cleaning

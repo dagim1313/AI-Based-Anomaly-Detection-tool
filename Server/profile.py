@@ -2,13 +2,17 @@
 
 from streamlit_pandas_profiling import st_profile_report
 from ydata_profiling  import ProfileReport  
-from Server.select_column_by_type import select_columns_by_type 
-import pandas as pd
 import streamlit as st
 import numpy as np
-import seaborn as sns
 import matplotlib.pyplot as plt   
-from  Server.select_column_by_type import select_columns_by_type
+
+
+from Server.select_column_by_type import select_columns_by_type 
+
+
+
+
+
 
 def clean_non_standard_nulls(df):
 
@@ -21,14 +25,15 @@ def clean_non_standard_nulls(df):
 
 
 ##### Data Profiling section Function 
-
 def profile(df): 
        
   
        if df is not None:
             st.success("File Uploaded Suffccefully") 
     
-            st.subheader("Data Profiling Options")
+            st.subheader("Data Profiling Options")    
+
+            st.dataframe(df.head())
             
             
                 # Clean non standard null values with a standard values
@@ -41,7 +46,7 @@ def profile(df):
                 filtered_df = df[selected_columns]
                 numeric_col = filtered_df.select_dtypes(include="number") 
                 if not numeric_col.empty:
-                    fig, ax = plt.subplots(figsize=(9, 8))
+                    fig, ax = plt.subplots(figsize=(9, 2))
                     numeric_col.boxplot(rot=45, ax=ax)
                     st.pyplot(fig)
                 profile = ProfileReport(
@@ -63,6 +68,7 @@ def profile(df):
                  st.warning("Please select at least one variable to generate a profile report.")
        else:
           st.warning("Please Upload a file in order to start profiling")
+
 
 
 

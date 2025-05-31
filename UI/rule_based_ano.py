@@ -6,7 +6,7 @@ import io
 
 
 
-#####  This Functions allows users to set a rule in flexiable way to identify the anomaly 
+##########  This Functions allows users to set a rule in flexiable way to identify the anomaly 
 def rule_based_anomaly_detection(df):
     st.header("🔎 Rule-Based Anomaly Detection (Multiple Rules)")
 
@@ -23,10 +23,9 @@ def rule_based_anomaly_detection(df):
                 st.markdown(f"### Rule for: `{col}`")
 
                 if pd.api.types.is_numeric_dtype(df[col]):
-                    operator = st.selectbox(f"Select operator for `{col}`", [">", "<", ">=", "<=", "==", "!="], key=col)
+                    operator = st.selectbox(f"Select operator for `{col}`", [">", "<", ">=", "<=", "==", "!="], key=col,index=None)
                     threshold = st.number_input(f"Enter threshold for `{col}`", key=f"thresh_{col}")
                     query_parts.append(f"(`{col}` {operator} {threshold})")
-
                 elif pd.api.types.is_categorical_dtype(df[col]) or df[col].dtype == object:
                     unique_values = df[col].dropna().unique().tolist()
                     selected_values = st.multiselect(f"Select anomaly values for `{col}`", unique_values, key=f"cat_{col}")

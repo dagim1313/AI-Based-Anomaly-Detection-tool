@@ -10,8 +10,7 @@ def navbar():
         "Home": "home",
         "Data Profiling": "profile",
         "RB Based Anomaly Detection  ": "rule",
-        "Preprocessing": "preprocessing",
-        
+        "Preprocessing": "preprocessing",      
         "Modeling": "modeling",
         "Data visualization": "data_visualization",      
        

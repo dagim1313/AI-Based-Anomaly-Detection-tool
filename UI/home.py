@@ -1,3 +1,4 @@
+
 import streamlit as st
 import streamlit.components.v1 as components
 import os
@@ -12,7 +13,7 @@ def load_css(css_file):
 # Load CSS from style folder
 load_css(os.path.join("style", "home.css"))
 
-# 🔹 Load background.html animation
+# Load background.html animation
 def render_animated_container():
     html_path = os.path.join(os.path.dirname(__file__), "background.html")
     with open(html_path, 'r', encoding='utf-8') as f:
