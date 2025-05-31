@@ -24,10 +24,8 @@ def rule_based_anomaly_detection(df):
 
                 if pd.api.types.is_numeric_dtype(df[col]):
                     operator = st.selectbox(f"Select operator for `{col}`", [">", "<", ">=", "<=", "==", "!="], key=col,index=None)
-                    user_input = st.text_input(f"Enter threshold for `{col}` (leave blank for None)", key=f"thresh_{col}")
-                    threshold = float(user_input) if user_input.strip() else None
-                    query_parts.append(f"(`{col}` {operator} {threshold})")
-
+                     threshold = st.number_input(f"Enter threshold for `{col}`", key=f"thresh_{col}")
+                     query_parts.append(f"(`{col}` {operator} {threshold})")
                 elif pd.api.types.is_categorical_dtype(df[col]) or df[col].dtype == object:
                     unique_values = df[col].dropna().unique().tolist()
                     selected_values = st.multiselect(f"Select anomaly values for `{col}`", unique_values, key=f"cat_{col}")
