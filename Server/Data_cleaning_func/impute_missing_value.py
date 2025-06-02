@@ -1,11 +1,9 @@
 
 
 import pandas as pd
-import numpy as np  
 import streamlit as st
-
 from sklearn.impute import SimpleImputer,KNNImputer
-from sklearn.compose import ColumnTransformer
+
 
 
   

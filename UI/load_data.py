@@ -11,13 +11,14 @@ img_path = os.path.join("Pictures", "spinn2.gif")
 
 def load_data():
     img_path = os.path.join("Pictures", "spinn2.gif")
-    st.sidebar.image(img_path, use_container_width=True)
-    st.sidebar.subheader("Main Navigation Bar")
+    st.sidebar.image(img_path, use_container_width=True , width=10)
+    st.subheader("Upload The Data")
     
-    file = st.sidebar.file_uploader("Upload the file", type=["csv", "xlsx"], key="rawdata")
+    file = st.file_uploader("Upload the file", type=["csv", "xlsx"], key="rawdata" )
     
-    if file:
-        return process_file(file)
+    if file:  
+        st.success("file uploaded Sucessfully")
+        return process_file(file) 
     return None, None
 
 # Cache the actual processing

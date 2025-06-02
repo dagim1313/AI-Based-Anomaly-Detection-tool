@@ -165,7 +165,7 @@ def explain_with_shap(data_with_labels):
 #############################  Tha main Modeling Function
 def modeling():
 
-   st.subheader("Data  Anomaly Detection Page")   
+   st.title("ML-Powered Anomaly Detection")   
 
    #####  Cleaned And Scaled Data 
    if 'cleaned_scaled' in st.session_state:
@@ -174,7 +174,7 @@ def modeling():
         # Proceed with modeling using cleaned_data
         
         full_data = cleaned_data
-        st.write("Final Data to be fited for the alogorithm")
+        st.write("Preprocessed Data")
         st.dataframe(full_data.head())  
 
 
@@ -195,7 +195,7 @@ def modeling():
 
 
 ############## Applying Machine Learning Techniques For Detecting anomalies 
-        selected_columns = select_columns_by_type(st.session_state['cleaned_scaled'])
+        selected_columns = st.multiselect(options=st.session_state['cleaned_scaled'].columns, label="Select features")
 
         if selected_columns:
             dd = st.session_state['cleaned_scaled'][selected_columns]
@@ -260,7 +260,7 @@ def modeling():
 
 
    else:
-       st.warning("Please upload or Preprocesse data ")
+       st.info("Please upload the data and then preprocess it ")
        
   
        

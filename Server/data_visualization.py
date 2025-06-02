@@ -6,7 +6,7 @@ import plotly.express as px
 
 
 def data_visualization(df):
-    st.subheader("Numerical Data Visualization ")
+    st.title("Data Visualization Page")
 
     if df is not None:
         numeric_df = df.select_dtypes(include=['float64', 'int64'])
@@ -98,4 +98,4 @@ def data_visualization(df):
             map_view()
 
     else:
-        st.info("Please upload a cleaned dataset to begin.")
+        st.info("Please upload the data set inorder to begin visualization")

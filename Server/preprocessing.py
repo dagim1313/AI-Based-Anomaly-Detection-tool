@@ -7,7 +7,8 @@ from Server.feature_engineering import feature_engineering
 
 
 ####  the main preprocessing function 
-def preprocessing(df, file_name): 
+def preprocessing(df, file_name):  
+    st.title("Data Preprocessing Page")
 
     if df is not None:
 

@@ -1,7 +1,10 @@
 
 
+
 from streamlit_pandas_profiling import st_profile_report
 from ydata_profiling  import ProfileReport  
+
+
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt   
@@ -27,13 +30,14 @@ def clean_non_standard_nulls(df):
 ##### Data Profiling section Function 
 def profile(df): 
        
-  
+       
        if df is not None:
-            st.success("File Uploaded Suffccefully") 
-    
+            
+            st.title("Data Profiling Page") 
             st.subheader("Data Profiling Options")    
-
-            st.dataframe(df.head())
+            
+            ## to show some of the uplodaed data
+            #st.dataframe(df.head())
             
             
                 # Clean non standard null values with a standard values
@@ -61,13 +65,14 @@ def profile(df):
                     interactions=None
                     
                     
+                    
                 )
                 st_profile_report(profile)
 
             else:
                  st.warning("Please select at least one variable to generate a profile report.")
        else:
-          st.warning("Please Upload a file in order to start profiling")
+          st.info("Please Upload a file in order to start profiling")
 
 
 
