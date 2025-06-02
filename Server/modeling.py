@@ -75,7 +75,7 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
             lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
             lof_labels = lof_model.fit_predict(X)
 
-            svm_model = OneClassSVM(nu=0.05, kernel="rbf", gamma='scale')
+            svm_model = OneClassSVM(nu=1, kernel='linear', gamma='auto')
             svm_labels = svm_model.fit_predict(X)
 
            

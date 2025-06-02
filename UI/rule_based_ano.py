@@ -6,7 +6,9 @@ import io
 
 
 
-##########  This Functions allows users to set a rule in flexiable way to identify the anomaly 
+########### This Functions allows users to set a rule in flexiable way to identify the anomaly 
+    
+
 def rule_based_anomaly_detection(df):
     st.header("🔎 Rule-Based Anomaly Detection (Multiple Rules)")
 
