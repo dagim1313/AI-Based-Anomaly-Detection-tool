@@ -20,16 +20,11 @@ from Server.select_column_by_type import select_columns_by_type
 
 
 
-<<<<<<< HEAD
-###########  ensemble Outlier detection function
-def ensemble_outlier_detection(full_data, contamination=0.2, eps=0.5, min_samples=10, voting='majority'):
-=======
 
 
 ###########  ensemble Outlier detection function
 ###########  ensemble Outlier detection function
 def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_samples=12, voting='majority'):
->>>>>>> 0aa08b55f8c440043d621210a33dbe35d787ab1d
     """
     Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, One-Class SVM, KNN, avgKNN, or an ensemble of all.
 
@@ -170,7 +165,7 @@ def explain_with_shap(data_with_labels):
 #############################  Tha main Modeling Function
 def modeling():
 
-   st.subheader("Data  Anomaly Detection Page")   
+   st.title("ML-Powered Anomaly Detection")   
 
    #####  Cleaned And Scaled Data 
    if 'cleaned_scaled' in st.session_state:
@@ -179,7 +174,7 @@ def modeling():
         # Proceed with modeling using cleaned_data
         
         full_data = cleaned_data
-        st.write("Final Data to be fited for the alogorithm")
+        st.write("Preprocessed Data")
         st.dataframe(full_data.head())  
 
 
@@ -200,7 +195,7 @@ def modeling():
 
 
 ############## Applying Machine Learning Techniques For Detecting anomalies 
-        selected_columns = select_columns_by_type(st.session_state['cleaned_scaled'])
+        selected_columns = st.multiselect(options=st.session_state['cleaned_scaled'].columns, label="Select features")
 
         if selected_columns:
             dd = st.session_state['cleaned_scaled'][selected_columns]
@@ -265,7 +260,7 @@ def modeling():
 
 
    else:
-       st.warning("Please upload or Preprocesse data ")
+       st.info("Please upload the data and then preprocess it ")
        
   
        

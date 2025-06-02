@@ -52,4 +52,3 @@ def navbar():
     # Add top spacing so content isn't hidden behind navbar
     st.markdown("<div style='margin-top:75px'></div>", unsafe_allow_html=True)
 
-

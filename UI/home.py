@@ -97,16 +97,7 @@ def home():
                 
             """)
 
-     # Section 3: Footer or Additional Notes
-    with st.container():
-        st.write("##")
-        img_path = os.path.join("Pictures", "tech3.jpg")
-        if os.path.exists(img_path):
-            st.image(img_path, use_container_width=True)
-        else:
-           st.error(f"Image not found at {img_path}")
-        render_animated_container()
-
+    
     
     # with st.container():
     #     st.markdown("---")
