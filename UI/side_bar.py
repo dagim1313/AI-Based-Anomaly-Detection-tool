@@ -8,7 +8,8 @@ from streamlit_option_menu import option_menu
 
 def sidebar_navbar():
 
-    
+ 
+   
     # Ensure session state has a default value
     if "page" not in st.session_state: 
         st.session_state.page = "home"
@@ -24,7 +25,8 @@ def sidebar_navbar():
             "Preprocessing",
             "ML-powerd",
             "Data Visualization",
-            "Quantile"
+            "QCAD",
+            "Authoncoder"
         ],
         icons=[
             "house", "bar-chart-line", "exclamation-triangle", 
@@ -46,6 +48,8 @@ def sidebar_navbar():
         },
     )
 
+
+
     # Map selected label to session state
     nav_map = {
         "Home": "home",
@@ -54,6 +58,10 @@ def sidebar_navbar():
         "Preprocessing": "preprocessing",
         "ML-powerd": "modeling",
         "Data Visualization": "data_visualization",
-        "Quantile": "Quantile1"
+        "QCAD": "quantile1",
+        "Authoncoder" : "authencoder"
     }
     st.session_state.page = nav_map[selected]
+
+
+

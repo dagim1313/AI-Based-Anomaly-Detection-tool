@@ -12,9 +12,11 @@ def preprocessing(df, file_name):
 
     if df is not None:
 
+        
+
         numeric_df, categorical_df=data_cleaning(df)
         cleneed_scaled =feature_engineering(numeric_df, categorical_df, file_name)
-        
+            
 
         # Save to session state
         st.session_state['numeric_df'] = numeric_df
@@ -24,5 +26,5 @@ def preprocessing(df, file_name):
 
         return cleneed_scaled
     else:
-        st.warning("Please upload the Data set inorder to proceed the Preprocessing")
+        st.info("Please upload the Data set inorder to proceed the Preprocessing")
 

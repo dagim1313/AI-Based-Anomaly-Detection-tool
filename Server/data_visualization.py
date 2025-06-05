@@ -1,5 +1,4 @@
 import streamlit as st
-
 import seaborn as sns
 import matplotlib.pyplot as plt
 import plotly.express as px
@@ -19,14 +18,33 @@ def data_visualization(df):
         st.write(numeric_df.describe())
 
         plot_type = st.selectbox("📊 Select Visualization Type", 
-                                 ["Scatter Plot", "Correlation Matrix", "Violin Chart", "Summary Report", "Map View"],index=None)
-        
+                                 ["Scatter Plot", "Bar Plot", "Correlation Matrix", "Violin Chart", "Histogram", "Summary Report", "Map View"],
+                                 index=None)
 
         def plot_scatter():
             x_axis = st.selectbox("X-axis", numeric_df.columns)
             y_axis = st.selectbox("Y-axis", numeric_df.columns, index=None)
-            h_over = st.selectbox("color", numeric_df.columns, index=None)
-            fig = px.scatter(numeric_df, x=x_axis, y=y_axis,color=h_over)
+            h_over = st.selectbox("Color", numeric_df.columns, index=None)
+            fig = px.scatter(numeric_df, x=x_axis, y=y_axis, color=h_over)
+            st.plotly_chart(fig, use_container_width=True)
+
+        def plot_bar():
+            x_axis = st.selectbox("X-axis (Categorical or Group)", df.columns)
+            y_axis = st.selectbox("Y-axis (Numeric)", numeric_df.columns)
+            agg_func = st.selectbox("Aggregation Function", ["sum", "mean", "count", "max", "min"])
+
+            if agg_func == "sum":
+                data = df.groupby(x_axis)[y_axis].sum().reset_index()
+            elif agg_func == "mean":
+                data = df.groupby(x_axis)[y_axis].mean().reset_index()
+            elif agg_func == "count":
+                data = df.groupby(x_axis)[y_axis].count().reset_index()
+            elif agg_func == "max":
+                data = df.groupby(x_axis)[y_axis].max().reset_index()
+            elif agg_func == "min":
+                data = df.groupby(x_axis)[y_axis].min().reset_index()
+
+            fig = px.bar(data, x=x_axis, y=y_axis)
             st.plotly_chart(fig, use_container_width=True)
 
         def plot_correlation():
@@ -37,8 +55,14 @@ def data_visualization(df):
             st.pyplot(fig)
 
         def plot_violin():
-            y_axis = st.selectbox("Variable", numeric_df.columns)
+            y_axis = st.multiselect("Variable", numeric_df.columns)
             fig = px.violin(numeric_df, y=y_axis, box=True, points="all")
+            st.plotly_chart(fig, use_container_width=True)
+
+        def plot_histogram():
+            column = st.selectbox("Select Column for Histogram", numeric_df.columns)
+            bins = st.slider("Number of Bins", min_value=5, max_value=100, value=30)
+            fig = px.histogram(numeric_df, x=column, nbins=bins)
             st.plotly_chart(fig, use_container_width=True)
 
         def summary_report():
@@ -53,15 +77,12 @@ def data_visualization(df):
 
             all_columns = df.columns.tolist()
 
-            # Ask user to choose latitude and longitude columns
-            lat_col = st.selectbox("Select Latitude Column", all_columns,index=None)
-            lon_col = st.selectbox("Select Longitude Column", all_columns, index=all_columns.index(lat_col) + 1 if len(all_columns) > 1 else 0)
+            lat_col = st.selectbox("Select Latitude Column", all_columns, index=None)
+            lon_col = st.selectbox("Select Longitude Column", all_columns, index=all_columns.index(lat_col) + 1 if lat_col and len(all_columns) > 1 else 0)
 
-            # Validate and drop missing
             if lat_col and lon_col:
                 map_df = df.dropna(subset=[lat_col, lon_col])
 
-                # Optional color and hover
                 color_by = st.selectbox("Color by (optional)", [None] + list(df.columns))
                 hover_data = st.multiselect("Hover data", options=list(df.columns), default=[lat_col, lon_col])
 
@@ -75,7 +96,6 @@ def data_visualization(df):
                         zoom=4,
                         height=600,
                     )
-
                     fig.update_layout(mapbox_style="open-street-map")
                     fig.update_layout(margin={"r":0,"t":0,"l":0,"b":0})
                     st.plotly_chart(fig, use_container_width=True)
@@ -85,17 +105,21 @@ def data_visualization(df):
             else:
                 st.warning("Please select valid latitude and longitude columns.")
 
-        # Execute selected visualization
+        ### Execute selected visualization
         if plot_type == "Scatter Plot":
             plot_scatter()
+        elif plot_type == "Bar Plot":
+            plot_bar()
         elif plot_type == "Correlation Matrix":
             plot_correlation()
         elif plot_type == "Violin Chart":
             plot_violin()
+        elif plot_type == "Histogram":
+            plot_histogram()
         elif plot_type == "Summary Report":
             summary_report()
         elif plot_type == "Map View":
             map_view()
 
     else:
-        st.info("Please upload the data set inorder to begin visualization")
+        st.info("Please upload the data set in order to begin visualization")

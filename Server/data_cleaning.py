@@ -64,9 +64,8 @@ def data_cleaning(df):
         cleaned = highmissing_imbalance(cleaned)
         
 
-
     # Step 4: Impute missing values
-    # 🧠 Impute numeric and categorical (uses dropdowns internally)
+    ### Impute numeric and categorical (uses dropdowns internally)
     if "Impute Missing Values" in cleaning_steps:
         numeric_df, categorical_df, num_method, cat_method = impute_missing_value(cleaned)
         st.success(f"Imputed numeric values with **{num_method}** strategy.")

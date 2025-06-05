@@ -7,8 +7,8 @@ import os
 #image path 
 img_path = os.path.join("Pictures", "spinn2.gif") 
 
-###  Load_data funcction 
 
+###  Load_data funcction 
 def load_data():
     img_path = os.path.join("Pictures", "spinn2.gif")
     st.sidebar.image(img_path, use_container_width=True , width=10)
@@ -17,11 +17,11 @@ def load_data():
     file = st.file_uploader("Upload the file", type=["csv", "xlsx"], key="rawdata" )
     
     if file:  
-        st.success("file uploaded Sucessfully")
+        st.success(" ✅ file uploaded Sucessfully")
         return process_file(file) 
     return None, None
 
-# Cache the actual processing
+### Cache the actual processing
 @st.cache_data
 def process_file(file):
     file_name = file.name
@@ -42,4 +42,4 @@ def process_file(file):
     except Exception as e:
         st.warning(f"No valid BP column to split: {e}")
 
-    return df, file_name
+    return df, file_name 

@@ -1,4 +1,5 @@
 
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -14,16 +15,8 @@ from sklearn.neighbors import LocalOutlierFactor
 from sklearn.svm import OneClassSVM 
 
 
-################# for featue extraction or section for fiting into the model ###############   
-from Server.select_column_by_type import select_columns_by_type
 
-
-
-
-
-
-###########  ensemble Outlier detection function
-###########  ensemble Outlier detection function
+######## ensemble Outlier detection function
 def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_samples=12, voting='majority'):
     """
     Perform anomaly detection using selected algorithm(s): Isolation Forest, LOF, One-Class SVM, KNN, avgKNN, or an ensemble of all.
@@ -69,13 +62,13 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
 
 
         elif algorithm == 'All-Ensemble':
-            iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=10)
+            iso_model = IsolationForest(contamination=contamination, random_state=42, n_estimators=100)
             iso_labels = iso_model.fit_predict(X)
 
             lof_model = LocalOutlierFactor(n_neighbors=20, contamination=contamination)
             lof_labels = lof_model.fit_predict(X)
 
-            svm_model = OneClassSVM(nu=1, kernel='linear', gamma='auto')
+            svm_model = OneClassSVM(nu=5, kernel='sigmoid', gamma='auto')
             svm_labels = svm_model.fit_predict(X)
 
            
@@ -110,49 +103,6 @@ def ensemble_outlier_detection(full_data, contamination=0.5, eps=0.5, min_sample
 
 
 
-
-
-
-########################   Expalining With Shap Values   
-def explain_with_shap(data_with_labels):
-    if 'shap_values' in st.session_state and 'data_used' in st.session_state:
-        shap_values = st.session_state['shap_values']
-        feature_names = st.session_state['feature_names']
-        data_used = st.session_state['data_used']
-
-        st.subheader("Explain Individual Anomalies (Isolation Forest)")
-
-        row_index = st.number_input("Choose Row to Explain", min_value=0, max_value=len(data_with_labels)-1, value=0)
-
-        st.write("Feature values for selected row:")
-        st.write(data_used.iloc[row_index])
-
-        st.write("SHAP explanation:")
-        shap.plots.waterfall(shap_values[row_index], max_display=10)
-        st.pyplot(bbox_inches='tight')
-
-        if 'Anomaly' in data_with_labels.columns:
-            st.subheader("Top Features Contributing to Anomalies")
-
-            # Filter SHAP values for anomalies only
-            anomaly_indices = data_with_labels[data_with_labels['Anomaly'] == -1].index
-            shap_anomalies = shap_values[anomaly_indices.tolist()]
-
-            # Aggregate SHAP values
-            shap_df = pd.DataFrame(np.abs(shap_anomalies.values), columns=feature_names)
-            mean_shap = shap_df.mean().sort_values(ascending=False)
-
-            st.write("Top Contributing Features (average SHAP value on anomalies):")
-            st.dataframe(mean_shap.reset_index().rename(columns={'index': 'Feature', 0: 'Mean SHAP Value'}))
-
-            # Plot
-            plt.figure(figsize=(8, 4))
-            mean_shap.head(10).plot(kind='barh')
-            plt.xlabel("Mean Absolute SHAP Value")
-            plt.title("Top 10 Contributing Features to Anomalies")
-            plt.gca().invert_yaxis()
-            st.pyplot(plt)
-            plt.close()
 
 
 
@@ -224,7 +174,7 @@ def modeling():
                 st.subheader("Visualize the anomaly Detected")
                 def plot_scatter(data_for_plot):
                     x_axis = st.selectbox("X-axis", data_for_plot.columns)
-                    y_axis = st.selectbox("Y-axis", data_for_plot.columns, index=None)
+                    y_axis = st.selectbox("Y-axis", data_for_plot.columns, index=2)
                     
                     default_column = "Anomaly"
                     default_index = list(data_for_plot.columns).index(default_column)
@@ -256,7 +206,6 @@ def modeling():
         else:
             st.info("No columns selected.")
        
-
 
 
    else:

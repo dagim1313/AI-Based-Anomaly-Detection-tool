@@ -16,12 +16,12 @@ from Server.preprocessing import preprocessing
 from Server.modeling import modeling
 from Server.data_visualization import data_visualization  
 from Server.quantile import Quantile
+from Server.authencoder import autoencoder  
+
 
 ################################# Sticky Header ############################### 
 ###############################################################################
-
-
-
+ 
 header = st.container()
 header.title("Data Anomaly Detection Tool")
 header.write("""<div class='fixed-header'/>""", unsafe_allow_html=True)
@@ -51,8 +51,8 @@ st.markdown(
 
 
 
-#####  The Main Function 
 
+#####  The Main Function 
 def main(): 
 
      #  Initialize session state
@@ -69,18 +69,13 @@ def main():
     
     if page == "home":
             home()
-            
-
     elif page == "profile":
         st.subheader("🧪 Data Profiling Page") 
         from Server.profile import profile
         profile(df) 
        
-
     elif page == "rule":
            rule_based_anomaly_detection(df)
-          
-
 
     elif page == "preprocessing":
         
@@ -93,15 +88,20 @@ def main():
     elif page == "data_visualization":
             data_visualization(df)
 
-    elif page == "Quantile1":
-           
-            Quantile()
+
+    elif page == "quantile1":
+           st.write("comming soon")
+           Quantile()
+    elif page == "authencoder":
+           st.write("comming soon")
+           #autoencoder(df)
     
     else:
             
             st.error("404 - Page not found.")
 
  
+
 
 
 #calling main function 
