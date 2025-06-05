@@ -7,11 +7,11 @@ import os
 
 # Load dashboard-specific CSS
 def load_css(css_file):
-    with open(os.path.join("style", "home.css")) as f:
+    with open(os.path.join("Style", "home.css")) as f:
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 # Load CSS from style folder
-load_css(os.path.join("style", "home.css"))
+load_css(os.path.join("Style", "home.css"))
 
 # Load background.html animation
 def render_animated_container():
