@@ -26,7 +26,7 @@ def sidebar_navbar():
             "ML-powerd",
             "Data Visualization",
             "QCAD",
-            "Authoncoder"
+            "Authoencoder"
         ],
         icons=[
             "house", "bar-chart-line", "exclamation-triangle", 
@@ -59,7 +59,7 @@ def sidebar_navbar():
         "ML-powerd": "modeling",
         "Data Visualization": "data_visualization",
         "QCAD": "quantile1",
-        "Authoncoder" : "authencoder"
+        "Authoencoder" : "authencoder"
     }
     st.session_state.page = nav_map[selected]
 

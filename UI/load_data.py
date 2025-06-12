@@ -10,7 +10,7 @@ img_path = os.path.join("Pictures", "spinn2.gif")
 
 ###  Load_data funcction 
 def load_data():
-    img_path = os.path.join("Pictures", "spinn2.gif")
+    img_path = os.path.join("Pictures", "pp.gif")
     st.sidebar.image(img_path, use_container_width=True , width=10)
     st.subheader("Upload The Data")
     
