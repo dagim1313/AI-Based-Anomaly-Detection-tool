@@ -11,13 +11,13 @@ def data_visualization(df):
         numeric_df = df.select_dtypes(include=['float64', 'int64'])
 
         if numeric_df.empty:
-            st.warning("⚠️ No numeric columns found in the dataset.")
+            st.warning("No numeric columns found in the dataset.")
             return
 
-        st.subheader("🔍 Quick Summary")
+        st.subheader(" Quick Summary")
         st.write(numeric_df.describe())
 
-        plot_type = st.selectbox("📊 Select Visualization Type", 
+        plot_type = st.selectbox("Select Visualization Type", 
                                  ["Scatter Plot", "Bar Plot", "Correlation Matrix", "Violin Chart", "Histogram", "Summary Report", "Map View"],
                                  index=None)
 
@@ -48,7 +48,7 @@ def data_visualization(df):
             st.plotly_chart(fig, use_container_width=True)
 
         def plot_correlation():
-            st.write("🔗 Correlation Heatmap")
+            st.write(" Correlation Heatmap")
             corr = numeric_df.corr()
             fig, ax = plt.subplots(figsize=(10, 6))
             sns.heatmap(corr, annot=True, cmap="coolwarm", ax=ax)
@@ -66,14 +66,14 @@ def data_visualization(df):
             st.plotly_chart(fig, use_container_width=True)
 
         def summary_report():
-            st.subheader("📋 Summary Report")
+            st.subheader(" Summary Report")
             st.markdown(f"- **Rows:** {numeric_df.shape[0]}")
             st.markdown(f"- **Columns:** {numeric_df.shape[1]}")
-            st.markdown("### 🔍 Missing Values")
+            st.markdown("###  Missing Values")
             st.write(numeric_df.isnull().sum())
 
         def map_view():
-            st.subheader("🗺️ Interactive Map (Plotly)")
+            st.subheader(" Interactive Map (Plotly)")
 
             all_columns = df.columns.tolist()
 
@@ -101,7 +101,7 @@ def data_visualization(df):
                     st.plotly_chart(fig, use_container_width=True)
 
                 except Exception as e:
-                    st.error(f"⚠️ Error generating map: {e}")
+                    st.error(f" Error generating map: {e}")
             else:
                 st.warning("Please select valid latitude and longitude columns.")
 
