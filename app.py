@@ -23,7 +23,7 @@ from Server.authencoder import autoencoder
 ###############################################################################
  
 header = st.container()
-header.title("Data Anomaly Detection Tool")
+header.title("Data quality Montoring  Tool")
 header.write("""<div class='fixed-header'/>""", unsafe_allow_html=True)
 
 
@@ -93,7 +93,7 @@ def main():
            st.write("comming soon")
            Quantile()
     elif page == "authencoder":
-           st.write("comming soon")
+           st.title("comming soon")
            #autoencoder(df)
     
     else:
