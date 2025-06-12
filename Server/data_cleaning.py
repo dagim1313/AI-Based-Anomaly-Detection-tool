@@ -15,7 +15,7 @@ def data_cleaning(df):
         return None, None
 
         
-    st.subheader("🧹 Data Cleaning Options")
+    st.subheader("Data Cleaning Options")
     cleaning_steps = st.multiselect(
         "Select cleaning steps to apply:",
         ["Leave Data As-Is", 
@@ -27,7 +27,7 @@ def data_cleaning(df):
            ]
         # default=["Handle Non-Standard Nulls", "Standardize Date Columns", "Clean Text Columns", "Impute Missing Values"]
     )
-    # 👉 Skip all cleaning steps if "Leave Data As-Is" is selected
+    #  Skip all cleaning steps if "Leave Data As-Is" is selected
     if "Leave Data As-Is" in cleaning_steps:
         numeric_df = df.select_dtypes(include=['number'])
         categorical_df = df.select_dtypes(exclude=['number'])
@@ -35,7 +35,7 @@ def data_cleaning(df):
         
     st.write("###")
 
-    # 🔄 Begin Cleaning
+    # Begin Cleaning
     cleaned = df.copy()
 
 
