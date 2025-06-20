@@ -18,6 +18,7 @@ def build_column_rule(df, col):
     return None
 
 
+
 def rule_based_anomaly_detection(df):
     st.title("Rule-Based Anomaly Detection with Cross-Field Logic")
 
@@ -38,6 +39,8 @@ def rule_based_anomaly_detection(df):
                 if rule:
                     query_parts.append(rule)
 
+
+
         ### Rule 2: ±2 Standard Deviation Toggle Section
         st.markdown("## Rule Two: ±2 Standard Deviation Anomaly Detection")
         enable_std = st.checkbox("🔍 Enable ±2 SD outlier rule")
@@ -55,6 +58,9 @@ def rule_based_anomaly_detection(df):
                 st.info(f"📏 Rule for `{col}`: {std_rule}")
                 query_parts.append(std_rule)
 
+
+
+
         ### Rule 3: Cross-field Logic
         st.markdown("## Rule Three: Add Cross-Field Rule")
         col1, col2 = st.columns(2)
@@ -71,13 +77,44 @@ def rule_based_anomaly_detection(df):
         if left_col and right_col and operator:
             cross_rule = f"(`{left_col}` {operator} `{right_col}`)"
             st.success(f"📌 Cross-field rule: `{cross_rule}`")
-            query_parts.append(cross_rule)
+            query_parts.append(cross_rule) 
 
-        ### Execute All Rules
-        if query_parts:
+
+
+        ####   Rule 4 :  previously downloaded data
+        st.markdown("## Load Predefined Rule Logic")
+        uploaded_rule_file = st.file_uploader("Upload a previously saved rule file", type=["txt"])
+
+        predefined_rule = None
+        if uploaded_rule_file is not None:
+            try:
+                predefined_rule = uploaded_rule_file.read().decode("utf-8").strip()
+                st.success("✅ Rule logic loaded successfully.")
+                # st.code(predefined_rule)
+            except Exception as e:
+                st.error(f"Error reading uploaded rule: {e}")
+
+
+
+
+
+
+        ### Execute All Rules                
+        if query_parts or predefined_rule:
             st.markdown("## Review Combined Query")
-            full_query = logic_symbol.join(query_parts)
+            full_query = predefined_rule if predefined_rule else logic_symbol.join(query_parts)
+
             st.code(full_query)
+
+            # 📥 Download the defined rule logic as text
+            rule_buffer = io.StringIO()
+            rule_buffer.write(full_query)
+            st.download_button(
+                label="⬇️ Download Rule Logic",
+                data=rule_buffer.getvalue(),
+                file_name="defined_rules.txt",
+                mime="text/plain"
+            )
 
             try:
                 anomalies = df.query(full_query)
@@ -98,7 +135,8 @@ def rule_based_anomaly_detection(df):
                     st.info("No anomalies found for the current rule(s).")
             except Exception as e:
                 st.error(f"Error applying rule: {e}")
+
         else:
-            st.info("Define at least one rule to begin anomaly detection.")
+            st.info("Define at least one rule or upload predefined rules to begin anomaly detection.")
     else:
         st.info("Please upload the data to apply rule-based anomaly detection.")

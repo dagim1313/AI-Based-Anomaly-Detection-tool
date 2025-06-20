@@ -4,26 +4,26 @@ import streamlit as st
 st.set_page_config(layout='wide',page_title="Data Anomaly Detection tool",page_icon='Pictures/ahri.png')
 
 
-
+#####    from UI 
 from UI.home import home
 from UI.load_data import load_data 
 from UI.rule_based_ano import rule_based_anomaly_detection
 from UI.side_bar import sidebar_navbar
 
 
-#from Server.profile import profile 
+## Server.profile import profile 
 from Server.preprocessing import preprocessing
 from Server.modeling import modeling
 from Server.data_visualization import data_visualization  
 from Server.quantile import Quantile
-from Server.authencoder import autoencoder  
+
 
 
 ################################# Sticky Header ############################### 
 ###############################################################################
  
 header = st.container()
-header.title("Data quality Montoring  Tool")
+header.title("Data Anomaly Detection Tool")
 header.write("""<div class='fixed-header'/>""", unsafe_allow_html=True)
 
 
@@ -61,7 +61,7 @@ def main():
         st.write("🔍 Current page:", st.session_state.page)
         
    
-    df, file_name = load_data()  
+    df, file_name = load_data()
     
     with st.sidebar:
            sidebar_navbar()
@@ -70,7 +70,7 @@ def main():
     if page == "home":
             home()
     elif page == "profile":
-        st.subheader("🧪 Data Profiling Page") 
+        
         from Server.profile import profile
         profile(df) 
        

@@ -52,43 +52,44 @@ def preprocess_data(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame, scal
 def feature_engineering(numeric_df: pd.DataFrame, categorical_df: pd.DataFrame, file_name: str) -> pd.DataFrame:
     """Displays input data, applies feature engineering, 
     and enables download of the processed data."""
-
-    col1 , col2 = st.columns(2) 
-
-    with col1:
-        st.success("Numeric Columns ")
-        st.dataframe(numeric_df.head())
-    with col2:
-        st.success("Categorical  Columns ")
-        st.dataframe(categorical_df.head())
-
-
-   # Feature engineering toggle
-    apply_fe = st.radio("Apply Feature Engineering?", ["Yes", "No"], horizontal=True)
     
-    # Run preprocessing
-    if apply_fe == "Yes":
-        processed_df = preprocess_data(numeric_df, categorical_df, scale=True)
-        # st.success(f"Processed Data Preview (Scaled + Encoded) using {selemethod}")
-    else:
-        processed_df = preprocess_data(numeric_df, categorical_df, scale=False)
-        st.info("Scaling Skipped — Only Encoding Applied")
+    if not numeric_df.empty and not categorical_df.empty:
+        col1 , col2 = st.columns(2) 
 
-    
-    st.dataframe(processed_df.head())
-    
-    # Prepare the download button
-    base_name = os.path.splitext(file_name)[0]
-    csvfinal = processed_df.to_csv(index=False) 
+        with col1:
+            st.success("Numeric Columns ")
+            st.dataframe(numeric_df.head())
+        with col2:
+            st.success("Categorical  Columns ")
+            st.dataframe(categorical_df.head())
 
-    st.download_button(
-                label="Download Cleaned and Scaled Data in csv format",
-                data=csvfinal,
-                file_name = f"{base_name}_cleaned_data.csv", 
-                mime='text/csv',
-                key="download_scaled"
-            )   
-    return processed_df
+
+    # Feature engineering toggle
+        apply_fe = st.radio("Apply Feature Engineering?", ["Yes", "No"], horizontal=True)
+        
+        # Run preprocessing
+        if apply_fe == "Yes":
+            processed_df = preprocess_data(numeric_df, categorical_df, scale=True)
+            # st.success(f"Processed Data Preview (Scaled + Encoded) using {selemethod}")
+        else:
+            processed_df = preprocess_data(numeric_df, categorical_df, scale=False)
+            st.info("Scaling Skipped — Only Encoding Applied")
+
+        
+        st.dataframe(processed_df.head())
+        
+        # Prepare the download button
+        base_name = os.path.splitext(file_name)[0]
+        csvfinal = processed_df.to_csv(index=False) 
+
+        st.download_button(
+                    label="Download Cleaned and Scaled Data in csv format",
+                    data=csvfinal,
+                    file_name = f"{base_name}_cleaned_data.csv", 
+                    mime='text/csv',
+                    key="download_scaled"
+                )   
+        return processed_df
 
 
 

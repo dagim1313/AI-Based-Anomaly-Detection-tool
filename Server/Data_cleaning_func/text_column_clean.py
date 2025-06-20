@@ -1,3 +1,6 @@
+
+
+####   
 import streamlit as st
 import pandas as pd
 import numpy as np  
@@ -20,4 +23,6 @@ def clean_text_columns(df):
         if df[col].dtype == "object" or pd.api.types.is_string_dtype(df[col]):
             df[col] = df[col].apply(clean_text)
 
-    return df
+    return df  
+
+

@@ -18,8 +18,10 @@ def data_visualization(df):
         st.write(numeric_df.describe())
 
         plot_type = st.selectbox("Select Visualization Type", 
-                                 ["Scatter Plot", "Bar Plot", "Correlation Matrix", "Violin Chart", "Histogram", "Summary Report", "Map View"],
-                                 index=None)
+                        ["Scatter Plot", "Bar Plot", "Line Graph", "Dual Axis Line Graph", "Density Plot",
+                        "Correlation Matrix", "Violin Chart", "Histogram", "Summary Report", "Map View"],
+                        index=None)
+
 
         def plot_scatter():
             x_axis = st.selectbox("X-axis", numeric_df.columns)
@@ -27,6 +29,7 @@ def data_visualization(df):
             h_over = st.selectbox("Color", numeric_df.columns, index=None)
             fig = px.scatter(numeric_df, x=x_axis, y=y_axis, color=h_over)
             st.plotly_chart(fig, use_container_width=True)
+
 
         def plot_bar():
             x_axis = st.selectbox("X-axis (Categorical or Group)", df.columns)
@@ -48,11 +51,21 @@ def data_visualization(df):
             st.plotly_chart(fig, use_container_width=True)
 
         def plot_correlation():
-            st.write(" Correlation Heatmap")
-            corr = numeric_df.corr()
-            fig, ax = plt.subplots(figsize=(10, 6))
-            sns.heatmap(corr, annot=True, cmap="coolwarm", ax=ax)
-            st.pyplot(fig)
+                st.subheader("Correlation Heatmap")
+
+                method = st.selectbox("Select Correlation Method", ["pearson", "kendall", "spearman"])
+
+                selected_cols = st.multiselect("Select Variables for Correlation", numeric_df.columns, default=list(numeric_df.columns))
+
+                if len(selected_cols) >= 2:
+                    corr = numeric_df[selected_cols].corr(method=method)
+                    fig, ax = plt.subplots(figsize=(10, 6))
+                    sns.heatmap(corr, annot=True, cmap="coolwarm", ax=ax)
+                    ax.set_title(f"Correlation Matrix ({method.title()} method)")
+                    st.pyplot(fig)
+                else:
+                    st.warning("Please select at least two variables to compute correlation.")
+
 
         def plot_violin():
             y_axis = st.multiselect("Variable", numeric_df.columns)
@@ -71,6 +84,52 @@ def data_visualization(df):
             st.markdown(f"- **Columns:** {numeric_df.shape[1]}")
             st.markdown("###  Missing Values")
             st.write(numeric_df.isnull().sum())
+
+        # New: Line Graph function
+        def plot_line():
+            x_axis = st.selectbox("X-axis", numeric_df.columns)
+            y_axis = st.multiselect("Y-axis (select one or more)", numeric_df.columns)
+
+            if y_axis:
+                fig = px.line(numeric_df, x=x_axis, y=y_axis)
+                st.plotly_chart(fig, use_container_width=True)
+
+        def plot_density():
+                column = st.selectbox("Select Column for Density Plot", numeric_df.columns)
+                bw = st.slider("Bandwidth Adjustment", min_value=0.1, max_value=2.0, step=0.1, value=1.0)
+
+                # Set a smaller figure size
+                fig, ax = plt.subplots(figsize=(5, 3))  # width=6 inches, height=4 
+                
+                sns.kdeplot(data=numeric_df, x=column, fill=True, bw_adjust=bw, ax=ax)
+                ax.set_title(f"Density Plot of {column} (bw_adjust={bw})")
+                st.pyplot(fig)
+
+
+        def plot_dual_axis_line():
+                st.subheader("Dual-Axis Line Chart")
+
+                x_axis = st.selectbox("X-axis", numeric_df.columns)
+                y1_axis = st.selectbox("Y1-axis (left)", numeric_df.columns, key="y1")
+                y2_axis = st.selectbox("Y2-axis (right)", numeric_df.columns, key="y2")
+
+                if y1_axis != y2_axis:
+                    fig = px.line(numeric_df, x=x_axis, y=[y1_axis])
+                    fig.update_traces(name=y1_axis, yaxis="y1")
+
+                    fig.add_scatter(x=numeric_df[x_axis], y=numeric_df[y2_axis],
+                                    mode='lines', name=y2_axis, yaxis="y2")
+
+                    fig.update_layout(
+                        yaxis=dict(title=y1_axis),
+                        yaxis2=dict(title=y2_axis, overlaying='y', side='right'),
+                        xaxis=dict(title=x_axis),
+                        title="Dual Axis Line Chart"
+                    )
+                    st.plotly_chart(fig, use_container_width=True)
+                else:
+                    st.warning("Y1 and Y2 should be different columns.")
+
 
         def map_view():
             st.subheader(" Interactive Map (Plotly)")
@@ -105,21 +164,28 @@ def data_visualization(df):
             else:
                 st.warning("Please select valid latitude and longitude columns.")
 
-        ### Execute selected visualization
+                # Execute selected visualization
         if plot_type == "Scatter Plot":
             plot_scatter()
         elif plot_type == "Bar Plot":
             plot_bar()
+        elif plot_type == "Line Graph":
+            plot_line()
+        elif plot_type == "Density Plot":
+            plot_density()
         elif plot_type == "Correlation Matrix":
             plot_correlation()
         elif plot_type == "Violin Chart":
             plot_violin()
         elif plot_type == "Histogram":
             plot_histogram()
+        elif plot_type == "Dual Axis Line Graph":
+                plot_dual_axis_line()
         elif plot_type == "Summary Report":
             summary_report()
         elif plot_type == "Map View":
             map_view()
+
 
     else:
         st.info("Please upload the data set in order to begin visualization")
