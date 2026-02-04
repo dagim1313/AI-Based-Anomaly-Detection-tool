@@ -37,7 +37,7 @@ def column_matching_ui(uploaded_df):
     uploaded_columns = uploaded_df.columns.tolist()
     initial_mapping = fuzzy_suggested_mapping(uploaded_columns, expected_columns)
 
-    st.subheader("📊 Column Mapping Review")
+    st.subheader("Column Mapping Review")
     st.write("Confirm or adjust which columns from your uploaded dataset should map to the model's expected variables.")
 
 
@@ -59,9 +59,9 @@ def column_matching_ui(uploaded_df):
 
     missing = [col for col in expected_columns if col not in standardized_df.columns]
     if missing:
-        st.warning(f"⚠️ The following required columns are still missing: {missing}")
+        st.warning(f" The following required columns are still missing: {missing}")
     else:
-        st.success("✅ All required variables are mapped!")
+        st.success(" All required variables are mapped!")
 
     return standardized_df
 
