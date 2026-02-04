@@ -43,7 +43,7 @@ def rule_based_anomaly_detection(df):
 
         ### Rule 2: ±2 Standard Deviation Toggle Section
         st.markdown("## Rule Two: ±2 Standard Deviation Anomaly Detection")
-        enable_std = st.checkbox("🔍 Enable ±2 SD outlier rule")
+        enable_std = st.checkbox(" Enable ±2 SD outlier rule")
 
         if enable_std:
             numeric_cols = df.select_dtypes(include='number').columns.tolist()
@@ -55,7 +55,7 @@ def rule_based_anomaly_detection(df):
                 lower = mean - 2 * std
                 upper = mean + 2 * std
                 std_rule = f"((`{col}` < {lower}) or (`{col}` > {upper}))"
-                st.info(f"📏 Rule for `{col}`: {std_rule}")
+                st.info(f" Rule for `{col}`: {std_rule}")
                 query_parts.append(std_rule)
 
 
@@ -76,7 +76,7 @@ def rule_based_anomaly_detection(df):
 
         if left_col and right_col and operator:
             cross_rule = f"(`{left_col}` {operator} `{right_col}`)"
-            st.success(f"📌 Cross-field rule: `{cross_rule}`")
+            st.success(f" Cross-field rule: `{cross_rule}`")
             query_parts.append(cross_rule) 
 
 
@@ -89,7 +89,7 @@ def rule_based_anomaly_detection(df):
         if uploaded_rule_file is not None:
             try:
                 predefined_rule = uploaded_rule_file.read().decode("utf-8").strip()
-                st.success("✅ Rule logic loaded successfully.")
+                st.success(" Rule logic loaded successfully.")
                 # st.code(predefined_rule)
             except Exception as e:
                 st.error(f"Error reading uploaded rule: {e}")
@@ -110,7 +110,7 @@ def rule_based_anomaly_detection(df):
             rule_buffer = io.StringIO()
             rule_buffer.write(full_query)
             st.download_button(
-                label="⬇️ Download Rule Logic",
+                label=" Download Rule Logic",
                 data=rule_buffer.getvalue(),
                 file_name="defined_rules.txt",
                 mime="text/plain"
@@ -118,7 +118,7 @@ def rule_based_anomaly_detection(df):
 
             try:
                 anomalies = df.query(full_query)
-                st.markdown("### 🚨 Detected Anomalies")
+                st.markdown("###  Detected Anomalies")
                 st.info(f"Shapes of anomalies Detected: {anomalies.shape}")
                 st.dataframe(anomalies)
 
@@ -126,7 +126,7 @@ def rule_based_anomaly_detection(df):
                     csv_buffer = io.StringIO()
                     anomalies.to_csv(csv_buffer, index=False)
                     st.download_button(
-                        label="📥 Download anomalies as CSV",
+                        label=" Download anomalies as CSV",
                         data=csv_buffer.getvalue(),
                         file_name="anomalies.csv",
                         mime="text/csv"
