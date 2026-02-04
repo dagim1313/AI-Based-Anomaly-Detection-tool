@@ -1,11 +1,11 @@
 
-# 🧠 AI Based Anomaly Detection Tool
+# AI Based Anomaly Detection Tool
 
-This project is built for **AHRI Hackathon** as a prototype tool for detecting anomalies in healthcare Clinical  or HDSS datasets using AI and visualization techniques.
+This project is built for **DSWB-AHRI Hackathon** as a prototype tool for detecting anomalies in healthcare Clinical  or HDSS datasets using AI and visualization techniques.
 An interactive and intelligent Streamlit-based web application for detecting, visualizing, and preprocessing anomalies in datasets. This tool enables both rule-based and AI-based anomaly detection methods, with flexible data cleaning and modeling capabilities.
 
 
-## 🚀 Project Overview
+##  Project Overview
 
 - Upload `.csv` or `.xlsx` datasets
 - 📊 Data profiling 
