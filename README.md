@@ -54,7 +54,7 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 
 
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 | Category               | Libraries/Tools                             |
 |------------------------|---------------------------------------------|
@@ -80,7 +80,9 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 ## ▶️ Running the AI based anomaly detection 
         streamlit run app.py
 
-🧠 Anomaly Detection Techniques 
+  Anomaly Detection Techniques 
+         Z-Score and standard deviation 
+         Inter-quartile range(IQR)
          Ensembled Unsupervised Machine learning techinics were used including:
          Isolation Forest
          One-Class SVM
