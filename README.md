@@ -74,7 +74,8 @@ An interactive and intelligent Streamlit-based web application for detecting, vi
 ## 🔧 Installation
 
              ```bash
-        git clone https://github.com/DSWBAHRIHackathon-2025/Group13.git   // This was private Repo Which Both Me and My teammate contirubuted to it 
+        // This was private Repo Which Both Me and My teammate contirubuted to it 
+        git clone https://github.com/DSWBAHRIHackathon-2025/Group13.git   
         pip install -r requirements.txt
 
 ## ▶️ Running the AI based anomaly detection 
