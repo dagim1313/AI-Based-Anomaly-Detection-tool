@@ -31,7 +31,7 @@ def load_data():
     elif source == "From PostgreSQL":
         load_from_postgres()
 
-    # ✅ Return persisted data if available
+    #  Return persisted data if available
     if "df" in st.session_state and "source" in st.session_state:
         return st.session_state["df"], st.session_state["source"]
     
@@ -40,10 +40,10 @@ def load_data():
 
 ## Load from file
 def load_from_file():
-    file = st.file_uploader("📁 Upload file", type=["csv", "xlsx"], key="rawdata")
+    file = st.file_uploader(" Upload file", type=["csv", "xlsx"], key="rawdata")
 
     if file:
-        st.success("✅ File uploaded successfully")
+        st.success("File uploaded successfully")
         df, source_name = process_file(file)
         st.session_state["df"] = df
         st.session_state["source"] = source_name
@@ -81,7 +81,7 @@ def load_from_api():
                 df = clean_non_standard_nulls(df)
                 st.session_state["df"] = df
                 st.session_state["source"] = "REDCap API Data"
-                st.success("✅ Data loaded successfully from REDCap.")
+                st.success(" Data loaded successfully from REDCap.")
         except Exception as e:
             st.error(f"Failed to fetch data from REDCap: {e}")
 
@@ -105,7 +105,7 @@ def load_from_postgres():
             df = clean_non_standard_nulls(df)
             st.session_state["df"] = df
             st.session_state["source"] = f"{table} from PostgreSQL"
-            st.success("✅ Data loaded successfully from PostgreSQL.")
+            st.success(" Data loaded successfully from PostgreSQL.")
         except Exception as e:
             st.error(f"Failed to connect or fetch data: {e}")
 
@@ -120,7 +120,7 @@ def process_file(file):
         df = pd.read_csv(file)
     elif file_ext == "xlsx":
         sheet_names = pd.ExcelFile(file).sheet_names
-        sheet = st.selectbox("📄 Select Sheet", sheet_names)
+        sheet = st.selectbox(" Select Sheet", sheet_names)
         df = pd.read_excel(file, sheet_name=sheet)
     else:
         st.error("Unsupported file format.")
